@@ -1,0 +1,128 @@
+{
+  "stages": {
+    "freeze": {
+      "scripts": {
+        "scripts/freeze_lt.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 2.8,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w2": {
+      "scripts": {
+        "scripts/w2_figures.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 6.5,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w3": {
+      "scripts": {
+        "scripts/w3_run.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 9.1,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w36": {
+      "scripts": {
+        "scripts/w36_extract.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 3.4,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w4": {
+      "scripts": {
+        "scripts/w4_scan.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 129.2,
+          "tail": []
+        },
+        "scripts/w4_fit.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 2.7,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w46": {
+      "scripts": {
+        "scripts/w46_hypotheses.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 30.0,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w5": {
+      "scripts": {
+        "scripts/w5_run.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 23.5,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w6": {
+      "scripts": {
+        "scripts/w6_run.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 89.3,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "w7": {
+      "scripts": {
+        "scripts/w7_run.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 161.5,
+          "tail": []
+        }
+      },
+      "ok": true
+    },
+    "verify": {
+      "scripts": {
+        "scripts/verify_m1.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 4.3,
+          "tail": []
+        },
+        "scripts/verify_m2.py": {
+          "returncode": 0,
+          "ok": true,
+          "seconds": 2.8,
+          "tail": []
+        }
+      },
+      "ok": true
+    }
+  },
+  "ok": true,
+  "total_seconds": 465.0
+}

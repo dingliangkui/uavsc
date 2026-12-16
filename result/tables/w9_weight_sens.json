@@ -1,0 +1,93 @@
+[
+  {
+    "profile": "W0 基准 0.40/0.40/0.20",
+    "w": {
+      "c": 0.4,
+      "s": 0.4,
+      "t": 0.2
+    },
+    "utility": 0.9183,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9816
+  },
+  {
+    "profile": "W1 指令 +50% 0.60/0.40/0.20",
+    "w": {
+      "c": 0.5,
+      "s": 0.3333,
+      "t": 0.1667
+    },
+    "utility": 0.9288,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9818
+  },
+  {
+    "profile": "W2 指令 −50% 0.20/0.40/0.20",
+    "w": {
+      "c": 0.25,
+      "s": 0.5,
+      "t": 0.25
+    },
+    "utility": 0.9021,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9818
+  },
+  {
+    "profile": "W3 监管 +50% 0.40/0.60/0.20",
+    "w": {
+      "c": 0.3333,
+      "s": 0.5,
+      "t": 0.1667
+    },
+    "utility": 0.9139,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9815
+  },
+  {
+    "profile": "W4 监管 −50% 0.40/0.20/0.20",
+    "w": {
+      "c": 0.5,
+      "s": 0.25,
+      "t": 0.25
+    },
+    "utility": 0.9247,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9822
+  },
+  {
+    "profile": "W5 状态 +50% 0.40/0.40/0.30",
+    "w": {
+      "c": 0.3636,
+      "s": 0.3636,
+      "t": 0.2727
+    },
+    "utility": 0.9112,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.982
+  },
+  {
+    "profile": "W6 状态 −50% 0.40/0.40/0.10",
+    "w": {
+      "c": 0.4444,
+      "s": 0.4444,
+      "t": 0.1111
+    },
+    "utility": 0.927,
+    "compliance": 0.9833,
+    "feasible_frac": 0.9833,
+    "infeasible_slots": 10,
+    "field_completeness": 0.9815
+  }
+]

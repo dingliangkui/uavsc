@@ -1,0 +1,16 @@
+{
+  "quant_b_lo": 5.100000000000001,
+  "quant_b_hi": 6.599999999999998,
+  "offset_tol_m": 30.0,
+  "offset_ramp_m": 10.0,
+  "loss_tolerable": 0.5,
+  "loss_ramp": 0.2,
+  "sched_period_ms": 100.0,
+  "harq_rtt_ms": 200.0,
+  "max_retx": 3,
+  "loop_period_base_ms": 13354.271437775931,
+  "loop_period_lat_slope": 1.0082205029013613,
+  "compliance_base": 0.9257150122629391,
+  "compliance_loss_slope": 0.9350134764054606,
+  "task_tol_m": 50.0
+}

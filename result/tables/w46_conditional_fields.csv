@@ -1,0 +1,14 @@
+字段,语义类别,纳入场景,缺席场景,出现数,场景数
+esc_status:esc[0].esc_errorcount,动力执行,地面、巡航/悬停,爬升、下降,2,4
+estimator_status:filter_fault_flags,估计器,爬升,地面、下降、巡航/悬停,1,4
+telemetry_status:rx_message_lost_rate,链路,地面、爬升、巡航/悬停,下降,3,4
+telemetry_status:rx_packet_drop_count,链路,地面、巡航/悬停,爬升、下降,2,4
+vehicle_command:param4,指令,地面、爬升、巡航/悬停,下降,3,4
+vehicle_command:param5,指令,爬升、巡航/悬停,地面、下降,2,4
+vehicle_command:param6,指令,地面、爬升、巡航/悬停,下降,3,4
+vehicle_command:param7,指令,地面、爬升、巡航/悬停,下降,3,4
+vehicle_land_detected:ground_contact,起降,爬升、下降、巡航/悬停,地面,3,4
+vehicle_land_detected:in_descend,起降,地面、下降,爬升、巡航/悬停,2,4
+vehicle_land_detected:maybe_landed,起降,下降、巡航/悬停,地面、爬升,2,4
+vehicle_status:arming_state,运行状态,地面、下降、巡航/悬停,爬升,3,4
+vehicle_status:failsafe,运行状态,地面、巡航/悬停,爬升、下降,2,4

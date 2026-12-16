@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "n_arms": 5,
+  "arms": [
+    "a",
+    "b",
+    "c",
+    "d1",
+    "d2"
+  ],
+  "pairs": [
+    {
+      "a": "a",
+      "b": "b",
+      "mechanism": [
+        "alloc",
+        "distill",
+        "label",
+        "theta"
+      ],
+      "shared": []
+    },
+    {
+      "a": "a",
+      "b": "c",
+      "mechanism": [
+        "alloc",
+        "distill",
+        "label"
+      ],
+      "shared": []
+    },
+    {
+      "a": "a",
+      "b": "d1",
+      "mechanism": [
+        "alloc",
+        "label"
+      ],
+      "shared": []
+    },
+    {
+      "a": "a",
+      "b": "d2",
+      "mechanism": [
+        "distill",
+        "label"
+      ],
+      "shared": []
+    },
+    {
+      "a": "b",
+      "b": "c",
+      "mechanism": [
+        "distill",
+        "label",
+        "theta"
+      ],
+      "shared": []
+    },
+    {
+      "a": "b",
+      "b": "d1",
+      "mechanism": [
+        "distill",
+        "label",
+        "theta"
+      ],
+      "shared": []
+    },
+    {
+      "a": "b",
+      "b": "d2",
+      "mechanism": [
+        "alloc",
+        "distill",
+        "label",
+        "theta"
+      ],
+      "shared": []
+    },
+    {
+      "a": "c",
+      "b": "d1",
+      "mechanism": [
+        "distill",
+        "label"
+      ],
+      "shared": []
+    },
+    {
+      "a": "c",
+      "b": "d2",
+      "mechanism": [
+        "alloc",
+        "label"
+      ],
+      "shared": []
+    },
+    {
+      "a": "d1",
+      "b": "d2",
+      "mechanism": [
+        "alloc",
+        "distill",
+        "label"
+      ],
+      "shared": []
+    }
+  ],
+  "offending": [],
+  "inconsistent_shared": {},
+  "n_pairs_checked": 10
+}

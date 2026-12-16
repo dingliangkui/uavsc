@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.1",
+  "generated_by": "scripts/ulog_stats.py --semantic-set",
+  "basis": [
+    "GB 46750-2025 民用无人驾驶航空器系统运行识别规范（运行识别与状态报送）",
+    "GB 46761-2025 民用无人驾驶航空器系统飞行性能与安全要求",
+    "开题报告表 1 三类业务定义与约束 (C1)-(C7)"
+  ],
+  "classification_revision": [
+    {
+      "date": "2026-10-10",
+      "round": 1,
+      "change": "t 类由「任务载荷语义」重定义为「平台健康与状态语义」",
+      "reason": "已核查样本中全部 60 个 ULog topic，无任何载荷类 topic（无 camera/payload/object/track/lidar/gimbal）。公开 PX4/ArduPilot 日志仅记录飞控内部状态，不含载荷成果数据。初版把 sensor_combined 等原始采样划入 t 类有误——那是机载闭环输入，从不上传监管方。",
+      "impact": "新增 onboard 类显式承载机载内部流（12.3 kbps），不计入链路需求；上链需求由26.8 kbps 修正为 13.4 kbps。"
+    },
+    {
+      "date": "2026-10-10",
+      "round": 2,
+      "change": "c 类三层细分（task/platform/control）+ 指令事件去重口径",
+      "reason": "实测发现两处口径错误：(1) 指令记录数≠事件数，遥控链路在无状态信道上按帧重发，自采 183 条记录仅 12 次事件（虚增 15.2×）；(2) c 类原统称「任务级指令」，但自采日志中任务级指令为 0 条，且 c 类码率 81.6% 来自闭环控制内环量（vehicle_rates_setpoint / vehicle_attitude_setpoint），这些从不上链。",
+      "definition": {
+        "task": "任务级（改变飞什么）——语义提炼对象；载体 MISSION_ITEM / NAV_WAYPOINT / NAV_LOITER_* / DO_REPOSITION / DO_SET_ROI",
+        "platform": "平台级（改变怎么飞）——枚举小集合；载体 DO_SET_MODE / COMPONENT_ARM_DISARM / DO_SET_PARAMETER",
+        "control": "控制级（闭环内环）——不上链；载体 SET_ATTITUDE_TARGET / vehicle_rates_setpoint"
+      },
+      "dedup": {
+        "window_s": 2.0,
+        "reason": "遥控在无状态信道上按帧重发同一指令，参数完全一致",
+        "self_4_files": {
+          "raw": 183,
+          "dedup": 12,
+          "inflation": 15.2
+        }
+      },
+      "data_gap_closed": "补入 6 份 PX4 Flight Review 公开日志（含 Mission 模式、真实航点、有效 GPS、悬停样本）",
+      "impact": "c 类拆三层后控制内环单列剔除；真实指令通道占带宽可忽略，关键约束转为突发峰值"
+    },
+    {
+      "date": "2026-10-10",
+      "round": 3,
+      "change": "c 类码率口径统一到**全量 10 份日志**，三层分解进主表",
+      "reason": "此前 c 类码率只在自采 4 份（66 min）上算过，公开日志（640 min）未纳入；且 class_bps.csv 仍是单行聚合、semantic_budget.csv 的 c 列含控制内环，与 c_class_rate.csv 形成三套并存口径。",
+      "impact": "class_bps.csv 拆出 c::task / c::platform / c::control 三行，上链合计只算前两层；semantic_budget.csv 新增控制内环单列；旧合成表 class_summary.csv 迁至 result/tables/_legacy/。",
+      "c_class_rate_recalc": {
+        "script": "scripts/c_class_rate.py",
+        "table": "result/tables/c_class_rate.csv",
+        "authoritative_scope": "全量 10 份日志（自采 4 + 公开 6，共 705 min）",
+        "rates_bps_full": {
+          "A_raw_records": 2.99,
+          "B_prime_dedup_mavlink": 1.47,
+          "B_dedup_event_code": 0.59,
+          "C_dedup_enum": 0.03
+        },
+        "revisions_from_full_scope": {
+          "dedup_ratio": {
+            "self_4": 15.2,
+            "full_10": 2.0,
+            "note": "自采样本几乎全是重复 DO_SET_MODE，去重效果被高估；公开日志含语义各异的真实航点指令，去重空间小"
+          },
+          "enum_bits_per_event": {
+            "self_4": 5.8,
+            "full_10": 35.4,
+            "note": "自采 param 取值巧合地小；全量含经纬度连续量，枚举压缩 47x 不成立"
+          },
+          "burst_peak_hz": {
+            "self_4": 69.0,
+            "full_10": 95.0
+          }
+        },
+        "conclusion": "c 类无论按哪个口径都远低于 2400 bps（最高 2.99 bps，占 0.12%）。原命题「c 类本身即超 2400 bps」不成立——那是把 81.6% 的闭环回环量误计入链路需求所致。真实约束是突发峰值（簇内 95 Hz ≈ 35.7 kbps）。",
+        "code": {
+          "class_bps": "ulog_stats.py::class_bps() 已拆三层",
+          "semantic_budget": "ulog_stats.py::semantic_budget() 新增内环单列",
+          "topic_levels": "ulogparse.py::C_TOPIC_LEVELS"
+        }
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "round": 4,
+      "change": "语义最小充分集的**稳定性检验口径**修正（H2）+ 信息性判据修正（不影响 required 字段定义，只影响「什么算可省字段」的实测判定）",
+      "reason": "W4.6 复核发现初版 H2 按「逐文件=逐场景」切分，混入三类非场景因素：①覆盖率差异（某 topic 仅在部分日志出现）；②活动度差异（「取值数<3」的粗判据把短日志内的缓变量误判为退化）；③粒度差异（字段级放大同一语义面下的可得性差异）。另需区分两种定义：Φ-必需字段集 vs 经验上可压缩字段集。",
+      "method_revision": {
+        "info_criterion": "浮点字段的「信息性」由「取值数<3」改为**相对跨度** (max−min)/max(|mean|,ε) > 1%；整数/布尔仍用取值数",
+        "h2_constructions": [
+          "A 逐文件（复现初版）",
+          "B 共同覆盖（限制到全体日志共同覆盖）",
+          "C 飞行阶段池化（地面/爬升/下降/巡航悬停）",
+          "D 飞行阶段 + 上位语义类别"
+        ],
+        "dual_caliber": [
+          "R Φ-必要字段集",
+          "E 经验可压缩字段集"
+        ],
+        "code": {
+          "hypotheses": "src/uavsc/hypotheses.py（新增 derive_s_star / stability_jaccard / restrict_to_common_coverage）",
+          "driver": "scripts/w46_hypotheses.py"
+        }
+      },
+      "result": {
+        "H1": "成立（ρ 范围[0.663,1.000]、中位 0.929 ≥0.30）",
+        "H2_R": "成立（共同覆盖/飞行阶段下 Jaccard=1.000）→ 固定核心可行",
+        "H2_E": "不成立（最佳 0.889）→ 条件外延须按飞行阶段参数化",
+        "H3": "成立（仿真代理：0.037 ms / 1.459 TOPS；硬件闭合待 2027 RKNN）"
+      },
+      "impact": "required 字段定义不变，但「可省字段」的判定口径与稳定性结论被修正；5.6 语义配置库由「固定表」改为「固定核心 + 飞行阶段参数化外延」（src/uavsc/ground/semantic_profile.py）。"
+    }
+  ],
+  "principles": [
+    "任务级指令(c)不做语义提炼：C1 要求 P_e^c = 0，只允许信道级纠错保护",
+    "监管报送(s)做最小充分集：以 GB 46750—2025 的身份/位置/速度/状态四类为不可裁合规核心；姿态、电量等附加信息作为渐进外延按 φ 分层纳入，健康标志归 t 类",
+    "平台健康与状态语义(t)按事件触发 + 0.2 Hz 心跳上报：估计器置信度、传感器健康、动力供电、链路自身状态、起降判定",
+    "同一物理量只保留单一权威来源，避免重复上报（如 local_position.x 与 gps.lat 同源）",
+    "机载内部流(onboard)不上链：原始传感器采样与控制回路量在机载消费，显式单列以防口径混淆"
+  ],
+  "uplink_report_period_s": {
+    "s": 1.0,
+    "t": 5.0,
+    "c": "事件触发，无周期"
+  },
+  "classes": {
+    "s": {
+      "name": "监管报送与遥测",
+      "topics": [
+        {
+          "topic": "vehicle_gps_position",
+          "reason": "位置是低空监管的核心监管要素，GB 46750 要求报送",
+          "required_fields": [
+            "lat",
+            "lon",
+            "alt",
+            "fix_type"
+          ],
+          "optional_fields": [
+            "vel_n_m_s",
+            "vel_e_m_s",
+            "vel_d_m_s",
+            "cog_rad",
+            "satellites_used",
+            "eph",
+            "epv",
+            "alt_ellipsoid",
+            "hdop",
+            "vdop",
+            "s_variance_m_s",
+            "c_variance_rad",
+            "noise_per_ms",
+            "jamming_indicator",
+            "time_utc_usec",
+            "timestamp_time_relative",
+            "vel_m_s",
+            "vel_ned_valid"
+          ],
+          "n_required": 4,
+          "n_optional": 18,
+          "semantic_code": {
+            "fields": {
+              "lat": 32,
+              "lon": 32,
+              "alt": 20,
+              "fix_type": 4,
+              "vel_n_m_s": 12,
+              "vel_e_m_s": 12,
+              "vel_d_m_s": 12,
+              "cog_rad": 12,
+              "satellites_used": 6
+            },
+            "total_bits": 142,
+            "trigger": "事件触发 + 1 Hz 心跳"
+          }
+        },
+        {
+          "topic": "vehicle_attitude",
+          "reason": "姿态决定飞行方向与风险姿态，须报送",
+          "required_fields": [
+            "q[0]",
+            "q[1]",
+            "q[2]",
+            "q[3]"
+          ],
+          "optional_fields": [
+            "rollspeed",
+            "pitchspeed",
+            "yawspeed",
+            "delta_q_reset[0]",
+            "delta_q_reset[1]",
+            "delta_q_reset[2]",
+            "delta_q_reset[3]",
+            "quat_reset_counter"
+          ],
+          "n_required": 4,
+          "n_optional": 8,
+          "semantic_code": {
+            "fields": {
+              "q[0]": 12,
+              "q[1]": 12,
+              "q[2]": 12,
+              "q[3]": 12
+            },
+            "total_bits": 48,
+            "trigger": "事件触发 + 1 Hz 心跳"
+          }
+        },
+        {
+          "topic": "vehicle_status",
+          "reason": "运行状态（武装/导航/失控）是监管判定的核心依据",
+          "required_fields": [
+            "arming_state",
+            "nav_state",
+            "failsafe",
+            "data_link_lost"
+          ],
+          "optional_fields": [
+            "system_type",
+            "is_rotary_wing",
+            "is_vtol",
+            "system_id",
+            "component_id",
+            "onboard_control_sensors_present",
+            "onboard_control_sensors_enabled",
+            "onboard_control_sensors_health",
+            "hil_state",
+            "rc_signal_lost",
+            "rc_input_mode",
+            "high_latency_data_link_active",
+            "data_link_lost_counter",
+            "engine_failure",
+            "mission_failure",
+            "vtol_fw_permanent_stab",
+            "in_transition_mode",
+            "in_transition_to_fw"
+          ],
+          "n_required": 4,
+          "n_optional": 18,
+          "semantic_code": {
+            "fields": {
+              "arming_state": 4,
+              "nav_state": 5,
+              "failsafe": 1,
+              "data_link_lost": 1,
+              "onboard_control_sensors_health": 1,
+              "system_type": 4
+            },
+            "total_bits": 16,
+            "trigger": "事件触发 + 1 Hz 心跳"
+          }
+        },
+        {
+          "topic": "battery_status",
+          "reason": "电池健康是运行安全的核心指标，须报送",
+          "required_fields": [
+            "voltage_v",
+            "remaining",
+            "warning"
+          ],
+          "optional_fields": [
+            "temperature",
+            "current_a",
+            "voltage_filtered_v",
+            "current_filtered_a",
+            "average_current_a",
+            "discharged_mah",
+            "scale",
+            "cell_count",
+            "capacity",
+            "cycle_count",
+            "run_time_to_empty",
+            "average_time_to_empty",
+            "serial_number",
+            "connected",
+            "system_source",
+            "priority",
+            "is_powering_off"
+          ],
+          "n_required": 3,
+          "n_optional": 17,
+          "semantic_code": {
+            "fields": {
+              "voltage_v": 14,
+              "remaining": 7,
+              "temperature": 10,
+              "warning": 2
+            },
+            "total_bits": 33,
+            "trigger": "事件触发 + 1 Hz 心跳"
+          }
+        },
+        {
+          "topic": "vehicle_local_position",
+          "reason": "高度/对地高度是低空监管专用要素；XY 可由 GPS 位置替代",
+          "required_fields": [
+            "z",
+            "ref_alt"
+          ],
+          "optional_fields": [
+            "dist_bottom",
+            "yaw",
+            "vx",
+            "vy",
+            "vz",
+            "x",
+            "y",
+            "dist_bottom_rate",
+            "z_deriv",
+            "delta_xy[0]",
+            "delta_xy[1]",
+            "delta_z",
+            "delta_vxy[0]",
+            "delta_vxy[1]",
+            "delta_vz",
+            "ax",
+            "ay",
+            "az",
+            "ref_timestamp",
+            "ref_lat",
+            "ref_lon",
+            "eph",
+            "epv",
+            "evh",
+            "evv",
+            "vxy_max",
+            "xy_valid",
+            "z_valid",
+            "v_xy_valid",
+            "v_z_valid",
+            "xy_reset_counter",
+            "z_reset_counter",
+            "vxy_reset_counter",
+            "vz_reset_counter",
+            "xy_global",
+            "z_global",
+            "dist_bottom_valid",
+            "limit_hagl"
+          ],
+          "n_required": 2,
+          "n_optional": 38,
+          "semantic_code": {
+            "fields": {
+              "z": 20,
+              "ref_alt": 20
+            },
+            "total_bits": 40,
+            "trigger": "事件触发 + 1 Hz 心跳"
+          }
+        }
+      ]
+    },
+    "t": {
+      "name": "平台健康与状态语义",
+      "topics": [
+        {
+          "topic": "estimator_status",
+          "reason": "估计器置信度——定位/姿态解算质量，是监管判定位置可信度的依据",
+          "required_fields": [
+            "pos_horiz_accuracy",
+            "pos_vert_accuracy",
+            "vel_test_ratio",
+            "pos_test_ratio",
+            "solution_status_flags",
+            "health_flags",
+            "filter_fault_flags",
+            "timeout_flags",
+            "gps_check_fail_flags"
+          ],
+          "optional_fields": [
+            "mag_test_ratio",
+            "hgt_test_ratio",
+            "tas_test_ratio",
+            "hagl_test_ratio",
+            "beta_test_ratio",
+            "control_mode_flags",
+            "innovation_check_flags",
+            "vibe[0]",
+            "vibe[1]",
+            "vibe[2]",
+            "output_tracking_error[0]",
+            "output_tracking_error[1]",
+            "output_tracking_error[2]",
+            "timestamp_sample",
+            "time_slip",
+            "accel_device_id",
+            "gyro_device_id",
+            "baro_device_id",
+            "mag_device_id",
+            "reset_count_vel_ne",
+            "reset_count_vel_d",
+            "reset_count_pos_ne",
+            "reset_count_pod_d",
+            "reset_count_quat",
+            "pre_flt_fail_innov_heading",
+            "pre_flt_fail_innov_vel_horiz",
+            "pre_flt_fail_innov_vel_vert",
+            "pre_flt_fail_innov_height",
+            "pre_flt_fail_mag_field_disturbed"
+          ],
+          "n_required": 9,
+          "n_optional": 29,
+          "semantic_code": {
+            "fields": {
+              "pos_horiz_accuracy": 8,
+              "pos_vert_accuracy": 8,
+              "vel_test_ratio": 8,
+              "pos_test_ratio": 8,
+              "solution_status_flags": 4,
+              "health_flags": 4,
+              "filter_fault_flags": 4,
+              "timeout_flags": 4,
+              "gps_check_fail_flags": 4,
+              "innovation_check_flags": 4
+            },
+            "total_bits": 56,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        },
+        {
+          "topic": "sensors_status_imu",
+          "reason": "IMU 多传感器冗余一致性——健康度判据",
+          "required_fields": [
+            "accel_healthy[0]",
+            "accel_healthy[1]",
+            "accel_healthy[2]",
+            "accel_healthy[3]",
+            "gyro_healthy[0]",
+            "gyro_healthy[1]",
+            "gyro_healthy[2]",
+            "gyro_healthy[3]"
+          ],
+          "optional_fields": [
+            "accel_device_id_primary",
+            "gyro_device_id_primary",
+            "accel_device_ids[0]",
+            "accel_device_ids[1]",
+            "accel_device_ids[2]",
+            "accel_device_ids[3]",
+            "gyro_device_ids[0]",
+            "gyro_device_ids[1]",
+            "gyro_device_ids[2]",
+            "gyro_device_ids[3]",
+            "accel_inconsistency_m_s_s[0]",
+            "accel_inconsistency_m_s_s[1]",
+            "accel_inconsistency_m_s_s[2]",
+            "accel_inconsistency_m_s_s[3]",
+            "gyro_inconsistency_rad_s[0]",
+            "gyro_inconsistency_rad_s[1]",
+            "gyro_inconsistency_rad_s[2]",
+            "gyro_inconsistency_rad_s[3]"
+          ],
+          "n_required": 8,
+          "n_optional": 18,
+          "semantic_code": {
+            "fields": {
+              "accel_healthy[0]": 1,
+              "accel_healthy[1]": 1,
+              "accel_healthy[2]": 1,
+              "accel_healthy[3]": 1,
+              "gyro_healthy[0]": 1,
+              "gyro_healthy[1]": 1,
+              "gyro_healthy[2]": 1,
+              "gyro_healthy[3]": 1
+            },
+            "total_bits": 8,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        },
+        {
+          "topic": "system_power",
+          "reason": "供电健康——5V/外设供电异常会导致载荷与飞控失效",
+          "required_fields": [
+            "voltage5v_v",
+            "sensors3v3_valid",
+            "brick_valid",
+            "periph_5v_oc",
+            "hipower_5v_oc"
+          ],
+          "optional_fields": [
+            "sensors3v3[0]",
+            "sensors3v3[1]",
+            "sensors3v3[2]",
+            "sensors3v3[3]",
+            "usb_connected",
+            "usb_valid",
+            "servo_valid",
+            "comp_5v_valid",
+            "can1_gps1_5v_valid"
+          ],
+          "n_required": 5,
+          "n_optional": 9,
+          "semantic_code": {
+            "fields": {
+              "voltage5v_v": 10,
+              "sensors3v3_valid": 1,
+              "brick_valid": 1,
+              "periph_5v_oc": 1,
+              "hipower_5v_oc": 1
+            },
+            "total_bits": 14,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        },
+        {
+          "topic": "esc_status",
+          "reason": "动力系统健康——电机/电调故障直接导致失控风险",
+          "required_fields": [
+            "esc[0].esc_rpm",
+            "esc[0].esc_temperature",
+            "esc[0].esc_errorcount",
+            "esc[0].esc_state",
+            "esc_count"
+          ],
+          "optional_fields": [
+            "esc[0].esc_voltage",
+            "esc[0].esc_current",
+            "esc[0].esc_setpoint",
+            "esc[0].esc_setpoint_raw",
+            "esc[0].esc_address",
+            "esc[0].esc_version",
+            "esc[0].esc_vendor",
+            "esc[0].timestamp",
+            "esc[1].esc_rpm",
+            "esc[1].esc_temperature",
+            "esc[1].esc_errorcount",
+            "esc[1].esc_state",
+            "esc[2].esc_rpm",
+            "esc[2].esc_temperature",
+            "esc[2].esc_errorcount",
+            "esc[2].esc_state",
+            "esc[3].esc_rpm",
+            "esc[3].esc_temperature",
+            "esc[3].esc_errorcount",
+            "esc[3].esc_state",
+            "esc[4].esc_rpm",
+            "esc[4].esc_temperature",
+            "esc[4].esc_errorcount",
+            "esc[4].esc_state",
+            "esc[5].esc_rpm",
+            "esc[5].esc_temperature",
+            "esc[5].esc_errorcount",
+            "esc[5].esc_state",
+            "esc[6].esc_rpm",
+            "esc[6].esc_temperature",
+            "esc[6].esc_errorcount",
+            "esc[6].esc_state",
+            "esc[7].esc_rpm",
+            "esc[7].esc_temperature",
+            "esc[7].esc_errorcount",
+            "esc[7].esc_state",
+            "counter",
+            "esc_connectiontype"
+          ],
+          "n_required": 5,
+          "n_optional": 38,
+          "semantic_code": {
+            "fields": {
+              "esc[0].esc_rpm": 14,
+              "esc[0].esc_temperature": 8,
+              "esc[0].esc_errorcount": 6,
+              "esc[0].esc_state": 3,
+              "esc_count": 3
+            },
+            "total_bits": 34,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        },
+        {
+          "topic": "telemetry_status",
+          "reason": "星地链路自身状态——丢包/误码率须回传供监管端评估链路质量",
+          "required_fields": [
+            "rx_message_lost_rate",
+            "tx_error_rate_avg",
+            "rx_parse_errors",
+            "rx_packet_drop_count",
+            "tx_buffer_overruns",
+            "rx_buffer_overruns",
+            "rx_message_lost_count",
+            "data_rate",
+            "type",
+            "mode"
+          ],
+          "optional_fields": [
+            "tx_rate_avg",
+            "rx_rate_avg",
+            "tx_message_count",
+            "rx_message_count",
+            "rate_multiplier",
+            "flow_control",
+            "forwarding",
+            "mavlink_v2",
+            "ftp",
+            "streams",
+            "avoidance_system_healthy",
+            "heartbeat_type_antenna_tracker",
+            "heartbeat_type_gcs",
+            "heartbeat_type_onboard_controller",
+            "heartbeat_type_gimbal",
+            "heartbeat_type_adsb",
+            "heartbeat_type_camera",
+            "heartbeat_component_telemetry_radio",
+            "heartbeat_component_log",
+            "heartbeat_component_osd",
+            "heartbeat_component_obstacle_avoidance",
+            "heartbeat_component_vio",
+            "heartbeat_component_pairing_manager",
+            "heartbeat_component_udp_bridge",
+            "heartbeat_component_uart_bridge"
+          ],
+          "n_required": 10,
+          "n_optional": 25,
+          "semantic_code": {
+            "fields": {
+              "rx_message_lost_rate": 8,
+              "tx_error_rate_avg": 8,
+              "rx_parse_errors": 8,
+              "rx_packet_drop_count": 16,
+              "tx_buffer_overruns": 8,
+              "rx_buffer_overruns": 8,
+              "rx_message_lost_count": 16,
+              "data_rate": 16,
+              "type": 4,
+              "mode": 4
+            },
+            "total_bits": 96,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        },
+        {
+          "topic": "vehicle_land_detected",
+          "reason": "起降状态判定——任务执行阶段的边界标志",
+          "required_fields": [
+            "landed",
+            "maybe_landed",
+            "in_descend",
+            "freefall",
+            "ground_contact"
+          ],
+          "optional_fields": [
+            "in_ground_effect",
+            "has_low_throttle",
+            "vertical_movement",
+            "horizontal_movement",
+            "close_to_ground_or_skipped_check",
+            "alt_max"
+          ],
+          "n_required": 5,
+          "n_optional": 6,
+          "semantic_code": {
+            "fields": {
+              "landed": 1,
+              "maybe_landed": 1,
+              "in_descend": 1,
+              "freefall": 1,
+              "ground_contact": 1
+            },
+            "total_bits": 5,
+            "trigger": "事件触发 + 0.2 Hz 心跳"
+          }
+        }
+      ]
+    },
+    "c": {
+      "name": "任务级指令",
+      "topics": [
+        {
+          "topic": "vehicle_command",
+          "reason": "任务级指令本体，须硬保障、零语义错误（约束 C1）",
+          "required_fields": [
+            "command",
+            "param1",
+            "param2",
+            "param3",
+            "param4",
+            "param5",
+            "param6",
+            "param7"
+          ],
+          "optional_fields": [
+            "target_system",
+            "target_component",
+            "source_system",
+            "source_component",
+            "confirmation",
+            "from_external"
+          ],
+          "n_required": 8,
+          "n_optional": 6,
+          "note": "指令报文不得做语义提炼——C1 要求 P_e^c = 0，只允许信道级纠错",
+          "semantic_code": {
+            "fields": {},
+            "total_bits": 0,
+            "trigger": "随指令必发"
+          }
+        },
+        {
+          "topic": "trajectory_setpoint",
+          "reason": "轨迹设定点，指令类，须硬保障",
+          "required_fields": [
+            "x",
+            "y",
+            "z"
+          ],
+          "optional_fields": [
+            "yaw",
+            "vx",
+            "vy",
+            "vz",
+            "yawspeed",
+            "yaw_sp_move_rate",
+            "position_valid",
+            "velocity_valid",
+            "acceleration_valid",
+            "jerk_valid",
+            "yaw_valid",
+            "altitude_valid",
+            "acc_x",
+            "acc_y",
+            "acc_z",
+            "jerk_x",
+            "jerk_y",
+            "jerk_z"
+          ],
+          "n_required": 3,
+          "n_optional": 18,
+          "semantic_code": {
+            "fields": {
+              "x": 32,
+              "y": 32,
+              "z": 20
+            },
+            "total_bits": 84,
+            "trigger": "随指令必发"
+          }
+        }
+      ]
+    }
+  }
+}

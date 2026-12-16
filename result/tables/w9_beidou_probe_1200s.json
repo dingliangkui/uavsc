@@ -1,0 +1,42 @@
+[
+  {
+    "beidou": false,
+    "duration_s": 1200.0,
+    "n_slots": 1200,
+    "deliverable_utility": 0.9272473352523745,
+    "feasible_frac": 0.9825,
+    "s_compliance_strict": 0.9825,
+    "infeasible_slots": 21,
+    "solve_ms_mean": 1.987870249934834,
+    "solve_ms_p99": 3.898735003385809,
+    "n_beidou_frames": 0,
+    "beidou_frame_slots": 0,
+    "backfill_mbits": 0.0,
+    "max_backlog_bits": 454.34400000000005,
+    "mean_backlog_bits": 142.96687666666668,
+    "frame_bits": 14000,
+    "window_s": 60.0,
+    "max_frames": 1,
+    "wall_s": 2.5
+  },
+  {
+    "beidou": true,
+    "duration_s": 1200.0,
+    "n_slots": 1200,
+    "deliverable_utility": 0.9307074004012287,
+    "feasible_frac": 0.9866666666666667,
+    "s_compliance_strict": 0.9866666666666667,
+    "infeasible_slots": 16,
+    "solve_ms_mean": 2.0487557500503804,
+    "solve_ms_p99": 3.527227002196014,
+    "n_beidou_frames": 7,
+    "beidou_frame_slots": 7,
+    "backfill_mbits": 0.0006861235000000002,
+    "max_backlog_bits": 240.24800000000002,
+    "mean_backlog_bits": 6.994676666666668,
+    "frame_bits": 14000,
+    "window_s": 60.0,
+    "max_frames": 1,
+    "wall_s": 2.5
+  }
+]

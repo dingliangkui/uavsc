@@ -1,0 +1,65 @@
+# W7.1 对照实验共享配置（四组必须逐点相同）
+#
+# 本文件是「共享部分」的单一数据源：a / b / c / d1 / d2 五组全部从这里读取。
+# 机制变量（distill / alloc / theta / phi_fixed）不写在这里，由各组 arm 定义
+# 单独给出；scripts/w7_run.py 会做逐项 diff 自检，要求差异项只剩机制变量。
+
+shared:
+  # ---- 1. 同一 L(t) 轨迹 ----
+  lt_version: ""            # 运行时由冻结文件头回填（W2.7）
+  lt_seed: 20261012
+
+  # ---- 2. 同一业务流量随机种子 ----
+  traffic_seed: 20261012
+
+  # ---- 3. 同一有效算力预算（RK3588 实测档）----
+  compute_tops: 1.5
+
+  # ---- 调度与链路参数 ----
+  duration_s: 600.0         # 单次对照时长（s）；全量 1200 s 亦可用
+  slot_s: 1.0
+  eta: 0.9
+
+  # ---- 北斗短报文（双通道第二通道，四组共用）----
+  beidou_frame_bits_global: 560
+  beidou_max_frames_per_min: 1.0
+
+  # ---- 5. 评价口径 ----
+  utility_gauge: deliverable   # 可投递效用：不可行时隙记 0（W6.1 统一口径）
+
+  # ---- 6. 复杂度预算对等 ----
+  online_budget_ms: 12.0       # 每时隙决策耗时上限（取 a 组实测 P99 上取整）
+  offline_budget_evals: 96     # 离线网格评估次数上限（与 5.6 配置库 96 配置相当）
+
+# 各臂的机制变量（白名单内才允许不同）
+arms:
+  a:
+    label: (a) 完整方案：端侧语义提炼 + 保障型联合分配
+    distill: S2
+    alloc: lyap
+    theta: 1.0
+    phi_fixed: null
+  b:
+    label: (b) 比特级压缩 + 静态优先级（工程做法，参数已调优）
+    distill: S1
+    alloc: static
+    theta: null      # 由离线调优给出（offline_budget_evals 预算内）
+    phi_fixed: null
+  c:
+    label: (c) 无语义基线：原始比特流 + 静态优先级
+    distill: S0
+    alloc: static
+    theta: 1.0
+    phi_fixed: null
+  d1:
+    label: (d1) 消融：仅语义提炼，无保障型分配
+    distill: S2
+    alloc: static
+    theta: 1.0
+    phi_fixed: null  # 由离线调优给出（单点最优固定 φ）
+  d2:
+    label: (d2) 消融：仅保障型分配，无语义提炼
+    distill: S0
+    alloc: lyap
+    theta: 1.0
+    phi_fixed: null

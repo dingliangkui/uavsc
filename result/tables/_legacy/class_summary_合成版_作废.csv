@@ -1,0 +1,4 @@
+﻿biz_class,biz_class_cn,count,freq_hz,mean_payload_bits,payload_demand_bps,guarantee
+c,任务级指令,13,0.9275,60.9,56.5,硬保障
+s,监管报送与遥测,75,5.3507,230.3,1232.2,硬保障(法规)
+t,任务载荷语义,11,0.7848,40.0,31.4,尽力而为

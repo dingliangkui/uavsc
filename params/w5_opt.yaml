@@ -1,0 +1,65 @@
+# W5 保障型联合资源分配 —— 形式化模型参数（5.1）
+#
+# 锚点来源
+#  --------
+#  * b_s2  = W1 实测 S2「语义摘要 + 事件触发」码率（语义最小充分集的编码实现）
+#            c=257.1 / s=259.7 / t=67.4 bps（result/tables/semantic_budget.csv）
+#  * b_s1  = W1 实测 S1「删除可选字段」码率（未做语义重编码）
+#  * 速率档位 / 短报文帧长取自 params/overhead.yaml（单一数据源）
+#
+# 保真度 φ_k ∈ [0,1]：1 = 语义最小充分集完整保留（即 W1 S2 语义码）。
+#   码率   b_k(φ) = b_s2_k · φ
+#   算力   C_k(φ) = c0 + a_k · φ^g     （g>1 → 算力边际递增，凸）
+#   价值   v_k(φ) 由 W4 映射给出（P_e^c / 合规达标率 / 任务价值）
+
+business:
+  c:                                   # 任务级指令（硬保障，C1）
+    b_s2: 257.1
+    w: 0.40
+    phi_min: 0.277                     # C1：P_e^c=0 所需最低保真度（量化门限 6.6 bit）
+    latency_max_ms: 500.0
+  s:                                   # 监管报送（法规硬保障，C2）
+    b_s2: 259.7
+    w: 0.40
+    phi_min: 0.92                      # C3：Δ_s ≥ 0.85；亦 ≥ s 顶层门槛 0.85，保证国标四类恒在
+    period_s: 1.0
+  t:                                   # 平台健康与状态语义（尽力而为）
+    b_s2: 67.4
+    w: 0.20
+    phi_min: 0.0
+
+compute:                               # 约束 C6
+  tops_tiers: [1.0, 1.5, 2.0]
+  # 系数来源：a / g / c0 均为**建模假设值**，未经 RK3588 标定——
+  #   a 按各业务单次提炼的计算量级设定；g=1.5 取凸，反映算力边际递增；
+  #   c0=0.03 为每类业务的固定开销（无量化时的常驻代价）。
+  # 基准工况：PHI_OPERATING=(0.277, 0.92, 0) → 0.759 TOPS，占 1.0 TOPS 档 75.9%。
+  # 单一源见 src/uavsc/hypotheses.py 的 PHI_OPERATING 与 NPU_WORST_TIER_TOPS。
+  cost:                                # C_k(φ) = c0 + a·φ^g（TOPS）
+    c: {a: 0.35, g: 1.5, c0: 0.03}
+    s: {a: 0.70, g: 1.5, c0: 0.03}
+    t: {a: 0.70, g: 1.5, c0: 0.03}
+  rknn_correction: {}                  # 2027 样机 RKNN 实测校正接口（占位）
+
+channel:                               # 约束 C5
+  eta: 0.90                            # 卫星窄带可用效率
+
+beidou:                                # 约束 C7（取自 overhead.yaml 帧长）
+  max_frames_per_min: 1.0
+  frame_bits_global: 560
+  frame_bits_region: 14000
+
+scheduling:
+  slot_s: 1.0                          # 调度时隙（与 1 Hz 监管周期对齐）
+  queue_ref_bits: 2000.0               # 队列归一化参考（Lyapunov/DRL 状态离散）
+
+lyapunov:
+  V: 6.0                               # drift-plus-penalty 权衡系数
+  virtual_queue_ref_ms: 1000.0         # 时延虚拟队列参考（C2/时延硬约束罚项）
+
+drl:                                   # 5.4 POMDP 对比基线
+  episodes: 400
+  alpha: 0.15
+  gamma: 0.9
+  eps_start: 1.0
+  eps_end: 0.05

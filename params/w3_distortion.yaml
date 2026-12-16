@@ -1,0 +1,31 @@
+# W3 失真注入参数与扫描范围（3.3 / 3.4）
+#
+# 依据
+#  ----
+#  * 排期 3.3：丢包 0–30%、量化 3–16 bit、时延 100–2000 ms
+#  * 排期 3.4：≥4 类语义失真，航点偏移默认 200 m
+#  * 纪律三：3.4 语义级失真不可省略（否则度量退化为链路质量度量）
+
+bit_level:
+  loss_prob_range: [0.0, 0.30]        # 丢包率扫描区间
+  quant_bits_range: [3, 16]           # 量化位宽扫描区间（'H' 字段）
+  latency_ms_range: [100.0, 2000.0]   # 端到端时延扫描区间
+  sched_period_ms: 100.0              # 调度周期
+  harq_rtt_ms: 200.0                  # 单次 HARQ 往返
+  max_retx: 3                         # 最大重传次数
+
+semantic_level:
+  waypoint_offset_m: 200.0            # 航点偏移幅度
+  mission_tolerance_m: 50.0           # 接收端语义解码容差
+  types:                              # 四类语义失真
+    - waypoint_offset                 # ① 航点偏移
+    - mode_confusion                  # ② 模式误切换
+    - priority_inversion              # ③ 意图优先级颠倒
+    - regulatory_field_loss           # ④ 监管字段语义缺失
+
+loop:
+  comm_period_s: 20.0                 # 地面下发指令周期
+  telem_period_s: 1.0                 # 上行遥测周期（GB 46750）
+  outage_gap_s: 1.5                   # 失联判定的收报间隔阈值
+
+frozen_link: "lt_va0a3a2763825.npz"   # 共享信道轨迹（纪律一）

@@ -1,0 +1,7 @@
+{
+  "k_pos_to_integrity_per_m": -0.24118774478644855,
+  "k_timing_to_integrity_per_ns": -8.270668500311228e-07,
+  "k_timing_to_trec_ms_per_ms": 1.0,
+  "pos_threshold_m": 5.0,
+  "timing_threshold_ns": 1000000.0
+}

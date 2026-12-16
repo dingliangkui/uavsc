@@ -1,0 +1,827 @@
+[
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "baseline",
+    "config": "baseline",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7890590385542213,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.34354231325331,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.00",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7890590385542213,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.34354231325331,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.05",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.049999999999999996,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13527.19166666053,
+      "closed_loop_period_ms_p95": 16160.525000002679,
+      "waypoint_error_m_mean": 0.8029153728205709,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.16052499946,
+      "pos_error_accum_m": 48.17492236923426,
+      "telem_aoi_ms_mean": 110.52500000002819,
+      "telem_aoi_ms_p95": 110.52500000005239,
+      "report_count": 1056,
+      "report_interval_compliance": 0.8729857819905213,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.10",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.09999999999999999,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13605.533333327128,
+      "closed_loop_period_ms_p95": 17122.199999984558,
+      "waypoint_error_m_mean": 0.8030888977466117,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.17219999946,
+      "pos_error_accum_m": 48.185333864796725,
+      "telem_aoi_ms_mean": 122.2000000000158,
+      "telem_aoi_ms_p95": 122.20000000002074,
+      "report_count": 993,
+      "report_interval_compliance": 0.8165322580645161,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.15",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.15,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13651.841666660415,
+      "closed_loop_period_ms_p95": 17135.17499998531,
+      "waypoint_error_m_mean": 0.8206731625143208,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.1851749994598,
+      "pos_error_accum_m": 49.24038975085924,
+      "telem_aoi_ms_mean": 135.17499999998736,
+      "telem_aoi_ms_p95": 135.17500000000382,
+      "report_count": 925,
+      "report_interval_compliance": 0.7564935064935064,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.20",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.19999999999999998,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13799.599999993625,
+      "closed_loop_period_ms_p95": 17149.600000000086,
+      "waypoint_error_m_mean": 0.8171111996694119,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.19959999946,
+      "pos_error_accum_m": 49.02667198016472,
+      "telem_aoi_ms_mean": 149.5999999999833,
+      "telem_aoi_ms_p95": 149.60000000002083,
+      "report_count": 889,
+      "report_interval_compliance": 0.7387387387387387,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.25",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.24999999999999997,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13798.958333327007,
+      "closed_loop_period_ms_p95": 18165.624999983615,
+      "waypoint_error_m_mean": 0.8169382885354661,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.21562499946,
+      "pos_error_accum_m": 49.01629731212797,
+      "telem_aoi_ms_mean": 165.62499999999966,
+      "telem_aoi_ms_p95": 165.62500000009095,
+      "report_count": 831,
+      "report_interval_compliance": 0.7012048192771084,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "loss_0.30",
+    "config": "loss",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.3,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13983.399999993624,
+      "closed_loop_period_ms_p95": 17233.400000002854,
+      "waypoint_error_m_mean": 0.8039227901282266,
+      "waypoint_error_m_max": 1.2793044591617313,
+      "mission_time_s": 1196.2333999994598,
+      "pos_error_accum_m": 48.23536740769359,
+      "telem_aoi_ms_mean": 183.3999999999896,
+      "telem_aoi_ms_p95": 183.400000000006,
+      "report_count": 780,
+      "report_interval_compliance": 0.6649550706033376,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_03",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 3.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.0,
+      "closed_loop_period_ms_mean": 4195.454545452663,
+      "closed_loop_period_ms_p95": 7124.999999997613,
+      "waypoint_error_m_mean": 277.4563636475122,
+      "waypoint_error_m_max": 277.7800000134741,
+      "mission_time_s": 1103.1499999995444,
+      "pos_error_accum_m": 3052.020000122634,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_04",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 4.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.0,
+      "closed_loop_period_ms_mean": 9833.03571428154,
+      "closed_loop_period_ms_p95": 21099.999999980922,
+      "waypoint_error_m_mean": 100.1421466976304,
+      "waypoint_error_m_max": 147.91017131945932,
+      "mission_time_s": 1199.1499999994571,
+      "pos_error_accum_m": 5607.960215067303,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_05",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 5.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.0,
+      "closed_loop_period_ms_mean": 11284.166666661587,
+      "closed_loop_period_ms_p95": 14100.000000003205,
+      "waypoint_error_m_mean": 71.34451749065546,
+      "waypoint_error_m_max": 96.02767128964297,
+      "mission_time_s": 1191.1499999994644,
+      "pos_error_accum_m": 4280.671049439327,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_06",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 6.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.6,
+      "closed_loop_period_ms_mean": 12700.833333327562,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 27.854283010706517,
+      "waypoint_error_m_max": 44.60999999673675,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 1671.2569806423908,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_07",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 7.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13900.83333332701,
+      "closed_loop_period_ms_p95": 17100.00000000389,
+      "waypoint_error_m_mean": 10.896052459059907,
+      "waypoint_error_m_max": 17.510081153298373,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 653.7631475435945,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_08",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 8.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13216.666666660663,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 3.4429309881258523,
+      "waypoint_error_m_max": 6.066702095146399,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 206.5758592875512,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_09",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 9.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13216.666666660663,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 3.4429309881258523,
+      "waypoint_error_m_max": 6.066702095146399,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 206.5758592875512,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_10",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 10.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 1.4669516539526646,
+      "waypoint_error_m_max": 2.6354973009074616,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 88.01709923715984,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_11",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 11.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.9689814089871445,
+      "waypoint_error_m_max": 1.7446964503122835,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 58.13888453922868,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_12",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 12.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 1.1026007498610193,
+      "waypoint_error_m_max": 1.506166263631813,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 66.15604499166116,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_13",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 13.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.9839807478098239,
+      "waypoint_error_m_max": 1.504409997170579,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 59.03884486858945,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_14",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 14.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.8696534307851838,
+      "waypoint_error_m_max": 1.3174343869181306,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 52.179205847111035,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_15",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 15.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7775165856011692,
+      "waypoint_error_m_max": 1.3286741477469848,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 46.65099513607015,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "quant_16",
+    "config": "quant",
+    "seed": 20261012,
+    "extra": {
+      "x": 16.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7972630072553681,
+      "waypoint_error_m_max": 1.3219992411085408,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.83578043532208,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_100",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 100.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7890590385542213,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.34354231325331,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_300",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 300.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13649.999999993843,
+      "closed_loop_period_ms_p95": 16300.000000003649,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.34999999946,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 299.9999999999774,
+      "telem_aoi_ms_p95": 300.00000000001137,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_500",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 500.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13866.666666660529,
+      "closed_loop_period_ms_p95": 16500.000000003638,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.54999999946,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 500.0,
+      "telem_aoi_ms_p95": 500.0,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_800",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 800.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 14166.666666660512,
+      "closed_loop_period_ms_p95": 16800.00000000365,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.84999999946,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 799.9999999999774,
+      "telem_aoi_ms_p95": 800.0000000000114,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_1200",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 1200.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 14566.666666660549,
+      "closed_loop_period_ms_p95": 17200.000000003627,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1197.24999999946,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 1200.0000000000227,
+      "telem_aoi_ms_p95": 1200.0000000000455,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_1600",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 1600.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 14966.666666660527,
+      "closed_loop_period_ms_p95": 17600.00000000366,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1197.6499999994599,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 1600.0000000000002,
+      "telem_aoi_ms_p95": 1600.0000000000227,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "lat_2000",
+    "config": "latency",
+    "seed": 20261012,
+    "extra": {
+      "x": 2000.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 15366.666666660529,
+      "closed_loop_period_ms_p95": 18000.000000003638,
+      "waypoint_error_m_mean": 0.789298925814754,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1198.04999999946,
+      "pos_error_accum_m": 47.357935548885266,
+      "telem_aoi_ms_mean": 2000.0,
+      "telem_aoi_ms_p95": 2000.0,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "sem_waypoint_offset",
+    "config": "semantic",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.0,
+      "closed_loop_period_ms_mean": 15839.130434775427,
+      "closed_loop_period_ms_p95": 20100.00000000227,
+      "waypoint_error_m_mean": 199.60443255294285,
+      "waypoint_error_m_max": 200.657288763283,
+      "mission_time_s": 1067.1499999995772,
+      "pos_error_accum_m": 4590.901948717686,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "sem_mode_confusion",
+    "config": "semantic",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 0.0,
+      "closed_loop_period_ms_mean": 0.0,
+      "closed_loop_period_ms_p95": 0.0,
+      "waypoint_error_m_mean": 0.0,
+      "waypoint_error_m_max": 0.0,
+      "mission_time_s": 1200.0,
+      "pos_error_accum_m": 0.0,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "sem_priority_inversion",
+    "config": "semantic",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7890590385542213,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.34354231325331,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 1.0,
+      "spatiotemporal_integrity": 1.0
+    }
+  },
+  {
+    "schema_version": "w3-metrics-v1",
+    "scenario": "sem_regulatory_field_loss",
+    "config": "semantic",
+    "seed": 20261012,
+    "extra": {
+      "x": 0.0,
+      "duration_s": 1200.0
+    },
+    "metrics": {
+      "command_success_rate": 1.0,
+      "closed_loop_period_ms_mean": 13449.999999993861,
+      "closed_loop_period_ms_p95": 16100.00000000366,
+      "waypoint_error_m_mean": 0.7890590385542213,
+      "waypoint_error_m_max": 1.2599999948784557,
+      "mission_time_s": 1196.1499999994599,
+      "pos_error_accum_m": 47.34354231325331,
+      "telem_aoi_ms_mean": 100.00000000000031,
+      "telem_aoi_ms_p95": 100.00000000002274,
+      "report_count": 1121,
+      "report_interval_compliance": 0.9267857142857143,
+      "field_completeness": 0.9000000000000001,
+      "spatiotemporal_integrity": 0.0
+    }
+  }
+]

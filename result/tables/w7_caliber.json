@@ -1,0 +1,14 @@
+{
+  "compliance_strict": 0.985,
+  "compliance_lenient": 0.9991666666666666,
+  "caliber_delta": 0.01416666666666666,
+  "n_violations_strict": 18,
+  "n_violations_lenient": 1,
+  "max_reg_gap_s": 3.0,
+  "n_c_violations": 0,
+  "max_c_delay_s": 1.0,
+  "n_reg_due": 1200,
+  "n_reg_sent": 1199,
+  "outage_slots": 1,
+  "n_slots": 1200
+}

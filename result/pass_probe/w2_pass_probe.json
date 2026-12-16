@@ -1,0 +1,718 @@
+{
+  "probe": {
+    "input": {
+      "el_min_deg": 10.0,
+      "beam_km": 100.0,
+      "dt_s": 0.02,
+      "noise": true,
+      "seed": 20261116,
+      "phase_frac": 0.19555841416867092,
+      "ground_speed_m_s": 6631.296577663692,
+      "orbit_altitude_km": 600.0,
+      "hysteresis_db": 1.5,
+      "cn0_noise_std_db": 0.6
+    },
+    "pass": {
+      "duration_s": 517.2499306674654,
+      "duration_min": 8.62083217779109,
+      "el_max_deg": 54.76736877629719,
+      "range_min_km": 719.4200891263581,
+      "range_max_km": 1931.6289655484968,
+      "cn0_max_db_hz": 58.23207888306044,
+      "cn0_min_db_hz": 45.817697536722406,
+      "window_abs_s": [
+        7653.908815540018,
+        8171.158746207483
+      ]
+    },
+    "visibility_24h": {
+      "n_passes": 6,
+      "durations_s": [
+        465.20423824467343,
+        517.2504002316064,
+        482.08124621063325,
+        498.12229384100647,
+        314.32831378614355,
+        296.0218242905248
+      ],
+      "duty_cycle": 0.029780188849590137
+    },
+    "beam": {
+      "n_switch": 35,
+      "dwell_nominal_s": 15.080007179415212,
+      "switch_times_s": [
+        2.949022289658611,
+        18.029029469073823,
+        33.10903664848904,
+        48.18904382790424,
+        63.26905100731946,
+        78.34905818673468,
+        93.42906536614989,
+        108.50907254556509,
+        123.58907972498031,
+        138.66908690439553,
+        153.74909408381075,
+        168.82910126322594,
+        183.90910844264116,
+        198.98911562205637,
+        214.06912280147156,
+        229.14912998088678,
+        244.229137160302,
+        259.3091443397172,
+        274.38915151913244,
+        289.46915869854763,
+        304.5491658779629,
+        319.62917305737807,
+        334.70918023679326,
+        349.7891874162085,
+        364.8691945956237,
+        379.9492017750389,
+        395.02920895445413,
+        410.1092161338693,
+        425.1892233132845,
+        440.26923049269976,
+        455.34923767211495,
+        470.4292448515302,
+        485.5092520309454,
+        500.5892592103606,
+        515.6692663897758
+      ],
+      "first_dwell_s": 2.949022289658611,
+      "last_dwell_s": 1.580664277689607
+    },
+    "outage": {
+      "n": 35,
+      "ms_min": 155.22401496144107,
+      "ms_mean": 262.4955731373263,
+      "ms_max": 357.7991126931273,
+      "total_s": 9.18734505980642,
+      "duty_cycle": 0.017761906798036613,
+      "spec_range_ms": [
+        139.0,
+        384.0
+      ]
+    },
+    "tier": {
+      "segments": [
+        {
+          "t_start_s": 0.0010000000002037268,
+          "t_end_s": 67.98130517124446,
+          "dur_s": 67.98,
+          "rate_bps": 400.0
+        },
+        {
+          "t_start_s": 67.98130517124446,
+          "t_end_s": 129.24248132291268,
+          "dur_s": 61.26,
+          "rate_bps": 600.0
+        },
+        {
+          "t_start_s": 129.24248132291268,
+          "t_end_s": 205.20393970490295,
+          "dur_s": 75.96000000000001,
+          "rate_bps": 1200.0
+        },
+        {
+          "t_start_s": 205.20393970490295,
+          "t_end_s": 292.405613887493,
+          "dur_s": 87.2,
+          "rate_bps": 2400.0
+        },
+        {
+          "t_start_s": 292.405613887493,
+          "t_end_s": 292.78562118324317,
+          "dur_s": 0.38,
+          "rate_bps": 1200.0
+        },
+        {
+          "t_start_s": 292.78562118324317,
+          "t_end_s": 322.22618641186,
+          "dur_s": 29.44,
+          "rate_bps": 2400.0
+        },
+        {
+          "t_start_s": 322.22618641186,
+          "t_end_s": 391.5075165422486,
+          "dur_s": 69.28,
+          "rate_bps": 1200.0
+        },
+        {
+          "t_start_s": 391.5075165422486,
+          "t_end_s": 450.8886565991552,
+          "dur_s": 59.38,
+          "rate_bps": 600.0
+        },
+        {
+          "t_start_s": 450.8886565991552,
+          "t_end_s": 517.2489306674652,
+          "dur_s": 66.38,
+          "rate_bps": 400.0
+        }
+      ],
+      "transitions": [
+        {
+          "t_s": 67.98130517124446,
+          "from_bps": 400.0,
+          "to_bps": 600.0,
+          "delta_bps": 200.0,
+          "el_deg": 17.391368209496456,
+          "direction": "up"
+        },
+        {
+          "t_s": 129.24248132291268,
+          "from_bps": 600.0,
+          "to_bps": 1200.0,
+          "delta_bps": 600.0,
+          "el_deg": 27.085495623000586,
+          "direction": "up"
+        },
+        {
+          "t_s": 205.20393970490295,
+          "from_bps": 1200.0,
+          "to_bps": 2400.0,
+          "delta_bps": 1200.0,
+          "el_deg": 45.433893611014796,
+          "direction": "up"
+        },
+        {
+          "t_s": 292.405613887493,
+          "from_bps": 2400.0,
+          "to_bps": 1200.0,
+          "delta_bps": -1200.0,
+          "el_deg": 50.42320123927521,
+          "direction": "down"
+        },
+        {
+          "t_s": 292.78562118324317,
+          "from_bps": 1200.0,
+          "to_bps": 2400.0,
+          "delta_bps": 1200.0,
+          "el_deg": 50.33627176887689,
+          "direction": "up"
+        },
+        {
+          "t_s": 322.22618641186,
+          "from_bps": 2400.0,
+          "to_bps": 1200.0,
+          "delta_bps": -1200.0,
+          "el_deg": 42.66754752705384,
+          "direction": "down"
+        },
+        {
+          "t_s": 391.5075165422486,
+          "from_bps": 1200.0,
+          "to_bps": 600.0,
+          "delta_bps": -600.0,
+          "el_deg": 26.419911742552245,
+          "direction": "down"
+        },
+        {
+          "t_s": 450.8886565991552,
+          "from_bps": 600.0,
+          "to_bps": 400.0,
+          "delta_bps": -200.0,
+          "el_deg": 17.182380395502896,
+          "direction": "down"
+        }
+      ],
+      "per_tier": [
+        {
+          "tier_bps": 400.0,
+          "total_s": 134.36,
+          "fraction": 0.25975837217922926,
+          "n_segments": 2,
+          "mean_s": 67.18,
+          "min_s": 66.38,
+          "max_s": 67.98
+        },
+        {
+          "tier_bps": 600.0,
+          "total_s": 120.64,
+          "fraction": 0.2332334773720022,
+          "n_segments": 2,
+          "mean_s": 60.32,
+          "min_s": 59.38,
+          "max_s": 61.26
+        },
+        {
+          "tier_bps": 1200.0,
+          "total_s": 145.62,
+          "fraction": 0.281527345614315,
+          "n_segments": 3,
+          "mean_s": 48.54,
+          "min_s": 0.38,
+          "max_s": 75.96000000000001
+        },
+        {
+          "tier_bps": 2400.0,
+          "total_s": 116.64,
+          "fraction": 0.22550027188884564,
+          "n_segments": 2,
+          "mean_s": 58.32,
+          "min_s": 29.44,
+          "max_s": 87.2
+        },
+        {
+          "tier_bps": 0.0,
+          "total_s": 0.0,
+          "fraction": 0.0,
+          "n_segments": 0,
+          "mean_s": 0.0,
+          "min_s": 0.0,
+          "max_s": 0.0
+        }
+      ],
+      "n_changes": 8,
+      "n_down": 4,
+      "n_up": 4,
+      "min_tier_bps": 400.0,
+      "final_tier_bps": 400.0,
+      "tier_reach": [
+        {
+          "tier_bps": 400.0,
+          "cn0_thr_db_hz": 45.0,
+          "up_thr_db_hz": 46.5,
+          "peak_margin_db": 9.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 600.0,
+          "cn0_thr_db_hz": 49.0,
+          "up_thr_db_hz": 50.5,
+          "peak_margin_db": 5.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 1200.0,
+          "cn0_thr_db_hz": 52.0,
+          "up_thr_db_hz": 53.5,
+          "peak_margin_db": 2.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 2400.0,
+          "cn0_thr_db_hz": 55.0,
+          "up_thr_db_hz": 56.5,
+          "peak_margin_db": -0.29516242931595116,
+          "reachable": false
+        }
+      ],
+      "cn0_peak_clean_db_hz": 56.20483757068405,
+      "floor_arrival_s": 0.0010000000002037268,
+      "floor_arrival_el_deg": 10.000091822471866,
+      "floor_intervals": [
+        {
+          "t_start_s": 0.0010000000002037268,
+          "dur_s": 67.98
+        },
+        {
+          "t_start_s": 450.8886565991552,
+          "dur_s": 66.38
+        }
+      ],
+      "floor_last_entry_s": 450.8886565991552,
+      "floor_last_dur_s": 66.38,
+      "floor_reached": true,
+      "tail_s": 66.3612740683102
+    },
+    "availability": {
+      "available_frac": 0.9823686347291497,
+      "geom_ok_frac": 1.0,
+      "cn0_ok_frac": 1.0,
+      "outage_frac": 0.017631365270850248
+    },
+    "floor": {
+      "rate_bps": 400.0,
+      "el_deg": 10.0,
+      "cn0_db_hz": 45.0,
+      "cn0_margin_at_end_db": 2.3834709307029627,
+      "feasible_at_pass_end": true,
+      "terminated_by": "elevation"
+    },
+    "self_check": {
+      "n_switch_matches_analytic": true,
+      "segment_sum_matches_pass": true,
+      "tier_never_below_floor": true,
+      "outage_within_spec": true
+    }
+  },
+  "clean": {
+    "input": {
+      "el_min_deg": 10.0,
+      "beam_km": 100.0,
+      "dt_s": 0.02,
+      "noise": false,
+      "seed": 20261116,
+      "phase_frac": 0.19555841416867092,
+      "ground_speed_m_s": 6631.296577663692,
+      "orbit_altitude_km": 600.0,
+      "hysteresis_db": 1.5,
+      "cn0_noise_std_db": 0.6
+    },
+    "pass": {
+      "duration_s": 517.2499306674654,
+      "duration_min": 8.62083217779109,
+      "el_max_deg": 54.76736877629719,
+      "range_min_km": 719.4200891263581,
+      "range_max_km": 1931.6289655484968,
+      "cn0_max_db_hz": 56.20483757068405,
+      "cn0_min_db_hz": 47.17555038311113,
+      "window_abs_s": [
+        7653.908815540018,
+        8171.158746207483
+      ]
+    },
+    "visibility_24h": {
+      "n_passes": 6,
+      "durations_s": [
+        465.20423824467343,
+        517.2504002316064,
+        482.08124621063325,
+        498.12229384100647,
+        314.32831378614355,
+        296.0218242905248
+      ],
+      "duty_cycle": 0.029780188849590137
+    },
+    "beam": {
+      "n_switch": 35,
+      "dwell_nominal_s": 15.080007179415212,
+      "switch_times_s": [
+        2.949022289658611,
+        18.029029469073823,
+        33.10903664848904,
+        48.18904382790424,
+        63.26905100731946,
+        78.34905818673468,
+        93.42906536614989,
+        108.50907254556509,
+        123.58907972498031,
+        138.66908690439553,
+        153.74909408381075,
+        168.82910126322594,
+        183.90910844264116,
+        198.98911562205637,
+        214.06912280147156,
+        229.14912998088678,
+        244.229137160302,
+        259.3091443397172,
+        274.38915151913244,
+        289.46915869854763,
+        304.5491658779629,
+        319.62917305737807,
+        334.70918023679326,
+        349.7891874162085,
+        364.8691945956237,
+        379.9492017750389,
+        395.02920895445413,
+        410.1092161338693,
+        425.1892233132845,
+        440.26923049269976,
+        455.34923767211495,
+        470.4292448515302,
+        485.5092520309454,
+        500.5892592103606,
+        515.6692663897758
+      ],
+      "first_dwell_s": 2.949022289658611,
+      "last_dwell_s": 1.580664277689607
+    },
+    "outage": {
+      "n": 35,
+      "ms_min": 155.22401496144107,
+      "ms_mean": 262.4955731373263,
+      "ms_max": 357.7991126931273,
+      "total_s": 9.18734505980642,
+      "duty_cycle": 0.017761906798036613,
+      "spec_range_ms": [
+        139.0,
+        384.0
+      ]
+    },
+    "tier": {
+      "segments": [
+        {
+          "t_start_s": 0.0010000000002037268,
+          "t_end_s": 92.96178477079775,
+          "dur_s": 92.96000000000001,
+          "rate_bps": 400.0
+        },
+        {
+          "t_start_s": 92.96178477079775,
+          "t_end_s": 164.1831521479089,
+          "dur_s": 71.22,
+          "rate_bps": 600.0
+        },
+        {
+          "t_start_s": 164.1831521479089,
+          "t_end_s": 410.9278893934634,
+          "dur_s": 246.74,
+          "rate_bps": 1200.0
+        },
+        {
+          "t_start_s": 410.9278893934634,
+          "t_end_s": 486.80934623950634,
+          "dur_s": 75.88,
+          "rate_bps": 600.0
+        },
+        {
+          "t_start_s": 486.80934623950634,
+          "t_end_s": 517.2489306674652,
+          "dur_s": 30.46,
+          "rate_bps": 400.0
+        }
+      ],
+      "transitions": [
+        {
+          "t_s": 92.96178477079775,
+          "from_bps": 400.0,
+          "to_bps": 600.0,
+          "delta_bps": 200.0,
+          "el_deg": 20.888690059059584,
+          "direction": "up"
+        },
+        {
+          "t_s": 164.1831521479089,
+          "from_bps": 600.0,
+          "to_bps": 1200.0,
+          "delta_bps": 600.0,
+          "el_deg": 34.65911699983562,
+          "direction": "up"
+        },
+        {
+          "t_s": 410.9278893934634,
+          "from_bps": 1200.0,
+          "to_bps": 600.0,
+          "delta_bps": -600.0,
+          "el_deg": 22.99869256407443,
+          "direction": "down"
+        },
+        {
+          "t_s": 486.80934623950634,
+          "from_bps": 600.0,
+          "to_bps": 400.0,
+          "delta_bps": -200.0,
+          "el_deg": 12.998067199412663,
+          "direction": "down"
+        }
+      ],
+      "per_tier": [
+        {
+          "tier_bps": 400.0,
+          "total_s": 123.42000000000002,
+          "fraction": 0.23860805518279607,
+          "n_segments": 2,
+          "mean_s": 61.71000000000001,
+          "min_s": 30.46,
+          "max_s": 92.96000000000001
+        },
+        {
+          "tier_bps": 600.0,
+          "total_s": 147.1,
+          "fraction": 0.2843886316430829,
+          "n_segments": 2,
+          "mean_s": 73.55,
+          "min_s": 71.22,
+          "max_s": 75.88
+        },
+        {
+          "tier_bps": 1200.0,
+          "total_s": 246.74,
+          "fraction": 0.4770227802285132,
+          "n_segments": 1,
+          "mean_s": 246.74,
+          "min_s": 246.74,
+          "max_s": 246.74
+        },
+        {
+          "tier_bps": 2400.0,
+          "total_s": 0.0,
+          "fraction": 0.0,
+          "n_segments": 0,
+          "mean_s": 0.0,
+          "min_s": 0.0,
+          "max_s": 0.0
+        },
+        {
+          "tier_bps": 0.0,
+          "total_s": 0.0,
+          "fraction": 0.0,
+          "n_segments": 0,
+          "mean_s": 0.0,
+          "min_s": 0.0,
+          "max_s": 0.0
+        }
+      ],
+      "n_changes": 4,
+      "n_down": 2,
+      "n_up": 2,
+      "min_tier_bps": 400.0,
+      "final_tier_bps": 400.0,
+      "tier_reach": [
+        {
+          "tier_bps": 400.0,
+          "cn0_thr_db_hz": 45.0,
+          "up_thr_db_hz": 46.5,
+          "peak_margin_db": 9.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 600.0,
+          "cn0_thr_db_hz": 49.0,
+          "up_thr_db_hz": 50.5,
+          "peak_margin_db": 5.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 1200.0,
+          "cn0_thr_db_hz": 52.0,
+          "up_thr_db_hz": 53.5,
+          "peak_margin_db": 2.704837570684049,
+          "reachable": true
+        },
+        {
+          "tier_bps": 2400.0,
+          "cn0_thr_db_hz": 55.0,
+          "up_thr_db_hz": 56.5,
+          "peak_margin_db": -0.29516242931595116,
+          "reachable": false
+        }
+      ],
+      "cn0_peak_clean_db_hz": 56.20483757068405,
+      "floor_arrival_s": 0.0010000000002037268,
+      "floor_arrival_el_deg": 10.000091822471866,
+      "floor_intervals": [
+        {
+          "t_start_s": 0.0010000000002037268,
+          "dur_s": 92.96000000000001
+        },
+        {
+          "t_start_s": 486.80934623950634,
+          "dur_s": 30.46
+        }
+      ],
+      "floor_last_entry_s": 486.80934623950634,
+      "floor_last_dur_s": 30.46,
+      "floor_reached": true,
+      "tail_s": 30.44058442795904
+    },
+    "availability": {
+      "available_frac": 0.9823686347291497,
+      "geom_ok_frac": 1.0,
+      "cn0_ok_frac": 1.0,
+      "outage_frac": 0.017631365270850248
+    },
+    "floor": {
+      "rate_bps": 400.0,
+      "el_deg": 10.0,
+      "cn0_db_hz": 45.0,
+      "cn0_margin_at_end_db": 2.17555040543607,
+      "feasible_at_pass_end": true,
+      "terminated_by": "elevation"
+    },
+    "self_check": {
+      "n_switch_matches_analytic": true,
+      "segment_sum_matches_pass": true,
+      "tier_never_below_floor": true,
+      "outage_within_spec": true
+    }
+  },
+  "sweep_beam": [
+    {
+      "beam_km": 50.0,
+      "n_switch": 69,
+      "dwell_s": 7.540003589707606,
+      "first_dwell_s": 1.4745111448293056,
+      "outage_total_s": 18.66858209351695,
+      "outage_duty": 0.036091995352085966,
+      "min_tier_bps": 400.0
+    },
+    {
+      "beam_km": 100.0,
+      "n_switch": 35,
+      "dwell_s": 15.080007179415212,
+      "first_dwell_s": 2.949022289658611,
+      "outage_total_s": 9.18734505980642,
+      "outage_duty": 0.017761906798036613,
+      "min_tier_bps": 400.0
+    },
+    {
+      "beam_km": 200.0,
+      "n_switch": 17,
+      "dwell_s": 30.160014358830423,
+      "first_dwell_s": 5.898044579317222,
+      "outage_total_s": 4.464044249933945,
+      "outage_duty": 0.008630342867660687,
+      "min_tier_bps": 400.0
+    },
+    {
+      "beam_km": 500.0,
+      "n_switch": 7,
+      "dwell_s": 75.40003589707607,
+      "first_dwell_s": 14.745111448293056,
+      "outage_total_s": 1.8341973786690537,
+      "outage_duty": 0.0035460563064787344,
+      "min_tier_bps": 400.0
+    },
+    {
+      "beam_km": 1000.0,
+      "n_switch": 4,
+      "dwell_s": 150.80007179415213,
+      "first_dwell_s": 29.49022289658611,
+      "outage_total_s": 1.1770756517058456,
+      "outage_duty": 0.0022756419709654353,
+      "min_tier_bps": 400.0
+    }
+  ],
+  "sweep_el_min": [
+    {
+      "el_min_deg": 10.0,
+      "duration_s": 517.2499306674654,
+      "min_tier_bps": 400.0,
+      "floor_reached": true,
+      "tier400_s": 123.42000000000002,
+      "n_changes": 4
+    },
+    {
+      "el_min_deg": 15.0,
+      "duration_s": 420.25340430400865,
+      "min_tier_bps": 400.0,
+      "floor_reached": true,
+      "tier400_s": 44.46,
+      "n_changes": 3
+    },
+    {
+      "el_min_deg": 20.0,
+      "duration_s": 343.3102067568998,
+      "min_tier_bps": 600.0,
+      "floor_reached": false,
+      "tier400_s": 0.0,
+      "n_changes": 2
+    },
+    {
+      "el_min_deg": 25.0,
+      "duration_s": 281.2701744470978,
+      "min_tier_bps": 600.0,
+      "floor_reached": false,
+      "tier400_s": 0.0,
+      "n_changes": 1
+    },
+    {
+      "el_min_deg": 30.0,
+      "duration_s": 229.948226478984,
+      "min_tier_bps": 1200.0,
+      "floor_reached": false,
+      "tier400_s": 0.0,
+      "n_changes": 0
+    },
+    {
+      "el_min_deg": 35.0,
+      "duration_s": 186.07475086008617,
+      "min_tier_bps": 1200.0,
+      "floor_reached": false,
+      "tier400_s": 0.0,
+      "n_changes": 0
+    }
+  ],
+  "seed_ensemble": null
+}

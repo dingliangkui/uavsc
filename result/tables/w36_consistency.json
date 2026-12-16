@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "max_bits_diff": 0.0,
+  "max_rate_abs_diff": 0.0,
+  "max_cost_abs_diff": 0.0,
+  "checks": [
+    "bits(φ) = 3 + 13·φ 与 W5 quant_bits 逐点一致",
+    "b_k(φ) = b_s2·φ 与 W5 bits_of 一致",
+    "C_k(φ) = c0 + a·φ^g 与 W5 cost_of 一致"
+  ]
+}

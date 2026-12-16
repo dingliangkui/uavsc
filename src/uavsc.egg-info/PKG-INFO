@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: uavsc
+Version: 0.1.0
+Summary: 面向低空监管的无人机极窄带语义通信仿真平台（W1 底座）
+Requires-Python: >=3.11
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: pandas>=2.0
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: PyYAML>=6.0
+Provides-Extra: logs
+Requires-Dist: pymavlink>=2.4; extra == "logs"
+Provides-Extra: rl
+Requires-Dist: gymnasium>=0.29; extra == "rl"
+Provides-Extra: dl
+Requires-Dist: torch>=2.1; extra == "dl"
+Provides-Extra: phy
+Requires-Dist: sionna>=0.2; extra == "phy"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4; extra == "dev"
+Requires-Dist: jupyterlab>=4.0; extra == "dev"

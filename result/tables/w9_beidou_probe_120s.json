@@ -1,0 +1,42 @@
+[
+  {
+    "beidou": false,
+    "duration_s": 120.0,
+    "n_slots": 120,
+    "deliverable_utility": 0.8913338965534983,
+    "feasible_frac": 0.9666666666666667,
+    "s_compliance_strict": 0.9666666666666667,
+    "infeasible_slots": 4,
+    "solve_ms_mean": 1.841465833543528,
+    "solve_ms_p99": 5.3085140012990495,
+    "n_beidou_frames": 0,
+    "beidou_frame_slots": 0,
+    "backfill_mbits": 0.0,
+    "max_backlog_bits": 0.0,
+    "mean_backlog_bits": 0.0,
+    "frame_bits": 14000,
+    "window_s": 60.0,
+    "max_frames": 1,
+    "wall_s": 0.3
+  },
+  {
+    "beidou": true,
+    "duration_s": 120.0,
+    "n_slots": 120,
+    "deliverable_utility": 0.8975036096673333,
+    "feasible_frac": 0.975,
+    "s_compliance_strict": 0.975,
+    "infeasible_slots": 3,
+    "solve_ms_mean": 1.7575566669014127,
+    "solve_ms_p99": 3.325682995564421,
+    "n_beidou_frames": 1,
+    "beidou_frame_slots": 1,
+    "backfill_mbits": 2.9340700000000026e-05,
+    "max_backlog_bits": 0.0,
+    "mean_backlog_bits": 0.0,
+    "frame_bits": 14000,
+    "window_s": 60.0,
+    "max_frames": 1,
+    "wall_s": 0.3
+  }
+]

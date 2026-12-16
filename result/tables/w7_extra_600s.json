@@ -1,0 +1,53 @@
+[
+  {
+    "key": "a",
+    "deliverable_utility": 0.9182977370784653,
+    "s_compliance_strict": 0.9833333333333333,
+    "s_compliance_lenient": 0.9833333333333333,
+    "s_coverage": 0.9833333333333333,
+    "s_field_completeness": 0.9816410312281015,
+    "feasible_frac": 0.9833333333333333,
+    "c_cmd_success": 0.9833333333333333,
+    "c_delivery_frac": 1.0,
+    "c_latency_p95_s": 0.8251634489080913,
+    "t_delivery_frac": 0.9833333333333333,
+    "mean_bits_sent": 379.43644449641846,
+    "mean_capacity_bits": 892.3919999999999,
+    "solve_ms_p99": 7.3925140003029775,
+    "n_slots": 600
+  },
+  {
+    "key": "e",
+    "deliverable_utility": 0.8665141199068565,
+    "s_compliance_strict": 0.955,
+    "s_compliance_lenient": 0.955,
+    "s_coverage": 0.955,
+    "s_field_completeness": 0.9764084701705721,
+    "feasible_frac": 0.955,
+    "c_cmd_success": 0.955,
+    "c_delivery_frac": 1.0,
+    "c_latency_p95_s": 0.8251634489080913,
+    "t_delivery_frac": 0.955,
+    "mean_bits_sent": 358.4167021395337,
+    "mean_capacity_bits": 892.3919999999999,
+    "solve_ms_p99": 20.8431080002083,
+    "n_slots": 600
+  },
+  {
+    "key": "f",
+    "deliverable_utility": 0.8383356945204531,
+    "s_compliance_strict": 0.9833333333333333,
+    "s_compliance_lenient": 0.9833333333333333,
+    "s_coverage": 0.9833333333333333,
+    "s_field_completeness": 0.9947631537040783,
+    "feasible_frac": 0.9833333333333333,
+    "c_cmd_success": 0.9833333333333333,
+    "c_delivery_frac": 1.0,
+    "c_latency_p95_s": 0.8251634489080913,
+    "t_delivery_frac": 0.9833333333333333,
+    "mean_bits_sent": 443.54011369003604,
+    "mean_capacity_bits": 892.3919999999999,
+    "solve_ms_p99": 0.041111000091404996,
+    "n_slots": 600
+  }
+]

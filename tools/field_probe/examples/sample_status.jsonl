@@ -1,0 +1,6 @@
+{"time": "2026-11-16T12:00:00.000Z", "cn0": 45.2, "rate_bps": 400, "beam_id": "B01", "sat_id": "S12", "el_deg": 10.1}
+{"time": "2026-11-16T12:00:00.100Z", "cn0": 45.6, "rate_bps": 400, "beam_id": "B01", "sat_id": "S12", "el_deg": 10.2}
+{"time": "2026-11-16T12:00:00.200Z", "cn0": 46.1, "rate_bps": 400, "beam_id": "B01", "sat_id": "S12", "el_deg": 10.3}
+{"time": "2026-11-16T12:00:00.300Z", "cn0": -1.0, "rate_bps": 0, "beam_id": "B01", "sat_id": "S12", "el_deg": 10.4}
+{"time": "2026-11-16T12:00:00.400Z", "cn0": -1.0, "rate_bps": 0, "beam_id": "B02", "sat_id": "S12", "el_deg": 10.5}
+{"time": "2026-11-16T12:00:00.500Z", "cn0": 46.4, "rate_bps": 400, "beam_id": "B02", "sat_id": "S12", "el_deg": 10.6}

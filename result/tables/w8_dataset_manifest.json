@@ -1,0 +1,271 @@
+{
+  "version": "v1.0",
+  "n_files": 36,
+  "categories": {
+    "L(t) 冻结轨迹": {
+      "n": 1,
+      "files": [
+        "result\\tables\\lt_va0a3a2763825.npz (scripts/freeze_lt.py)"
+      ]
+    },
+    "L(t) 冻结元数据": {
+      "n": 1,
+      "files": [
+        "result\\tables\\lt_va0a3a2763825.json (scripts/freeze_lt.py)"
+      ]
+    },
+    "W1 三口径码率": {
+      "n": 1,
+      "files": [
+        "result\\tables\\semantic_budget.csv (scripts/ulog_stats.py)"
+      ]
+    },
+    "W1 字段/冗余统计": {
+      "n": 32,
+      "files": [
+        "result\\tables\\c_class_rate.csv (scripts/ulog_stats.py)",
+        "result\\tables\\class_bps.csv (scripts/ulog_stats.py)",
+        "result\\tables\\empirical_map.csv (scripts/ulog_stats.py)",
+        "result\\tables\\feature_commands.csv (scripts/ulog_stats.py)",
+        "result\\tables\\feature_entropy.csv (scripts/ulog_stats.py)",
+        "result\\tables\\feature_events.csv (scripts/ulog_stats.py)",
+        "result\\tables\\feature_freq.csv (scripts/ulog_stats.py)",
+        "result\\tables\\feature_unmeasurable.csv (scripts/ulog_stats.py)",
+        "result\\tables\\field_profile.csv (scripts/ulog_stats.py)",
+        "result\\tables\\field_redundancy.csv (scripts/ulog_stats.py)",
+        "result\\tables\\gnss_coupling.csv (scripts/ulog_stats.py)",
+        "result\\tables\\redundancy.csv (scripts/ulog_stats.py)",
+        "result\\tables\\semantic_budget.csv (scripts/ulog_stats.py)",
+        "result\\tables\\topic_profile.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w36_phi_profile.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w3_metrics.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w46_conditional_fields.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w46_field_stats.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w46_s_star.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w46_semantic_profile.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w4_scan.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w4_scan_summary.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w5_results.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w6_beidou_params.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w6_compute_tiers.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w6_link_sensitivity.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w6_stress_failures.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w7_arms.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w7_boundary.csv (scripts/ulog_stats.py)",
+        "result\\tables\\w7_contrast.csv (scripts/ulog_stats.py)",
+        "result\\tables\\表2.csv (scripts/ulog_stats.py)",
+        "result\\tables\\表3.csv (scripts/ulog_stats.py)"
+      ]
+    },
+    "复现哈希": {
+      "n": 1,
+      "files": [
+        "result\\repro\\repro_hashes.json (scripts/reproduce_all.py)"
+      ]
+    }
+  },
+  "paper_figures": [
+    {
+      "src": "w1_field_freq.png",
+      "name": "实测字段频率—采样规模",
+      "cat": "实测字段表",
+      "unit": "Hz / 采样数",
+      "src_script": "w8_field_figure.py"
+    },
+    {
+      "src": "w4_01_mapping_families.png",
+      "name": "语义失真—性能/合规损失映射曲线族",
+      "cat": "映射曲线族",
+      "unit": "损失率 [0,1] vs 失真参数"
+    },
+    {
+      "src": "w4_03_gnss_coupling.png",
+      "name": "通导耦合传递",
+      "cat": "映射曲线族",
+      "unit": "完好性 vs 定位/授时误差"
+    },
+    {
+      "src": "w5_01_rate_phi.png",
+      "name": "速率档位—保真度分配",
+      "cat": "分配",
+      "unit": "φ vs 档位 r"
+    },
+    {
+      "src": "w5_03_solver_time.png",
+      "name": "分层 vs 联合求解耗时",
+      "cat": "分配",
+      "unit": "ms"
+    },
+    {
+      "src": "w5_04_lyapunov_queues.png",
+      "name": "Lyapunov 虚拟队列收敛",
+      "cat": "分配",
+      "unit": "bit vs 时隙"
+    },
+    {
+      "src": "w6_01_gap_convergence.png",
+      "name": "最优性间隙收敛",
+      "cat": "收敛",
+      "unit": "间隙 vs 时隙"
+    },
+    {
+      "src": "w6_04_compute_tradeoff.png",
+      "name": "算力—码率—保真度三边权衡",
+      "cat": "三边权衡",
+      "unit": "λ vs 档位"
+    },
+    {
+      "src": "w6_05_beidou_params.png",
+      "name": "北斗四参数敏感性",
+      "cat": "敏感性",
+      "unit": "达标率 vs 参数"
+    },
+    {
+      "src": "w7_01_arms_metrics.png",
+      "name": "四组对照四层指标",
+      "cat": "对照对比",
+      "unit": "[0,1]"
+    },
+    {
+      "src": "w7_04_contrast_ci.png",
+      "name": "贡献度分离与置信区间",
+      "cat": "对照对比",
+      "unit": "效用差"
+    },
+    {
+      "src": "w7_05_boundary.png",
+      "name": "性能边界与可行性速率下界",
+      "cat": "性能边界",
+      "unit": "bps"
+    },
+    {
+      "src": "w7_03_factor_matrix.png",
+      "name": "2×2 因子结构",
+      "cat": "对照对比",
+      "unit": "[0,1]"
+    }
+  ],
+  "n_paper_figures": 13,
+  "four_layer_coverage": {
+    "rows": [
+      {
+        "layer": "控制侧",
+        "w35_spec": "command_success_rate",
+        "w7_field": "c_cmd_success",
+        "source": "arm"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "closed_loop_period_ms_mean/p95",
+        "w7_field": "—",
+        "source": "external: W3.2 loop.py"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "waypoint_error_m_mean/max",
+        "w7_field": "—",
+        "source": "external: W3.4 语义失真"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "mission_time_s",
+        "w7_field": "—",
+        "source": "external: W3.2 loop.py"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "pos_error_accum_m",
+        "w7_field": "—",
+        "source": "external: W3.4 语义失真"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "telem_aoi_ms_mean/p95",
+        "w7_field": "—",
+        "source": "external: W3.5 metrics.py"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "(W7 增补) 指令时延 P95",
+        "w7_field": "c_latency_p95_s",
+        "source": "arm"
+      },
+      {
+        "layer": "控制侧",
+        "w35_spec": "(W7 增补) 指令覆盖率",
+        "w7_field": "c_delivery_frac",
+        "source": "arm"
+      },
+      {
+        "layer": "监管侧",
+        "w35_spec": "report_interval_compliance",
+        "w7_field": "s_compliance_strict/lenient",
+        "source": "arm"
+      },
+      {
+        "layer": "监管侧",
+        "w35_spec": "report_count",
+        "w7_field": "s_coverage",
+        "source": "arm"
+      },
+      {
+        "layer": "监管侧",
+        "w35_spec": "field_completeness",
+        "w7_field": "s_field_completeness",
+        "source": "proxy"
+      },
+      {
+        "layer": "监管侧",
+        "w35_spec": "spatiotemporal_integrity",
+        "w7_field": "—",
+        "source": "external: W4.4 gnss_coupling"
+      },
+      {
+        "layer": "任务侧",
+        "w35_spec": "(W7 定义) 任务语义交付率",
+        "w7_field": "t_delivery_frac",
+        "source": "arm"
+      },
+      {
+        "layer": "任务侧",
+        "w35_spec": "(W7 定义) 任务价值（可投递效用）",
+        "w7_field": "task_value",
+        "source": "arm"
+      },
+      {
+        "layer": "系统侧",
+        "w35_spec": "(W7 定义) 可行率",
+        "w7_field": "feasible_frac",
+        "source": "arm"
+      },
+      {
+        "layer": "系统侧",
+        "w35_spec": "(W7 定义) 平均发送/容量 bit",
+        "w7_field": "mean_bits_sent/mean_capacity_bits",
+        "source": "arm"
+      },
+      {
+        "layer": "系统侧",
+        "w35_spec": "(W7 定义) 决策耗时 mean/P99",
+        "w7_field": "solve_ms_mean/solve_ms_p99",
+        "source": "arm"
+      },
+      {
+        "layer": "系统侧",
+        "w35_spec": "(W7 定义) 复杂度预算符合性",
+        "w7_field": "within_budget",
+        "source": "arm"
+      }
+    ],
+    "n_total": 18,
+    "n_arm": 11,
+    "n_proxy": 1,
+    "n_external": 6,
+    "layers": [
+      "控制侧",
+      "监管侧",
+      "任务侧",
+      "系统侧"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+# W3.6 端侧语义提炼仿真模块 —— 参数（φ/ρ 参数化）
+#
+# φ/ρ 参数化约定（与 W5 严格一致，改动须同步校验 verify_consistency）
+# ---------------------------------------------------------------------
+#   φ ∈ [0,1]   业务语义保真度；φ=1 = 语义最小充分集完整保留（即 W1 S2 语义码）
+#   ρ ≡ φ       可压缩冗余率坐标（W4 task_degradation 的 ρ，本模块内与 φ 同值）
+#   bits(φ) = 3 + 13·φ              = W5 opt.formulation.quant_bits
+#   b_k(φ)  = b_s2_k · φ            = W5 opt.formulation.bits_of
+#   C_k(φ)  = c0 + a_k·φ^g          = W5 opt.formulation.cost_of
+#   v_k(φ)  由 W4 映射给出（P_e^c / 合规达标率 / 任务价值）
+#
+# b_s2 锚点：W1 实测 S2「语义摘要 + 事件触发」码率
+#   c = 257.1 / s = 259.7 / t = 67.4 bps（result/tables/semantic_budget.csv）
+
+fidelity:
+  phi_min: 0.0
+  phi_max: 1.0
+  quant_bits_lo: 3.0        # 与 W5 QUANT_BITS_LO 一致
+  quant_bits_hi: 16.0       # 与 W5 QUANT_BITS_HI 一致
+
+# 三源分组（多源融合的输入面）——与开题报告"飞控状态量/导航解算量/载荷感知"对应
+sources:
+  flight_control: [estimator_conf, pos_accuracy, test_ratio, flags,
+                   sensor_ok, power_ok, voltage5v_v, link_status, landed,
+                   in_descend, mode, armed, battery_pct]
+  nav_solution:   [lat, lon, alt_m, fix_type, v_n, v_e, v_d, roll, pitch, yaw]
+  payload:        []        # 公开 PX4 日志无载荷 topic；载荷感知结果预留此组
+
+# 合规口径与实现口径的分层（2026-11-10 统一；与论文一 §3.3、论文三 §4.2 一致）
+# ---------------------------------------------------------------------
+# GB 46750—2025 要求开机后与飞行全过程主动报送「身份、位置、速度、状态等信息」，
+# 「等」为开放式列举：四类是最低必报集，并不排斥附加信息。
+#   * 合规核心 S*_core：身份、位置、速度、状态 —— φ 无关、恒发、不可裁。
+#     身份（唯一产品识别码）与运行状态（1 B 枚举）为固定字段，由帧头/会话
+#     注册承载，不随 φ 变化、不参与提炼，不计入 b_k(φ) 与 584.1 bps 锚点。
+#   * 渐进外延 S*_ext：姿态、电量等附加语义层 —— 才受 layer_thresholds 与
+#     bits(φ) 调制，是渐进编码真正作用的对象。
+# 故「合规四类」是约束口径，「位置→速度→姿态→电量」是实现口径；二者不是
+# 并列的两套划分，而是「下限约束 → 报文字段组织」的关系。
+# 注意：velocity 门槛 0.30 仅用于绘制 φ 全剖面的**建模扫描**；可部署配置受
+# C3 硬约束保护（w5_opt.yaml: phi_min_s = 0.92 > 顶层门槛 0.85），速度层恒在，
+# 由 extractor.verify_phi_anchors() 的层保护校验固化。低 φ 剖面不可部署。
+# 语义码（φ=1 时的净荷位宽）——聚合自 W1 S2_CODELENGTH 的类级语义码
+#   layer        渐进语义层（φ 越高纳入层越多）
+#   quant        是否受 φ 影响的定宽量化字段（flag 类字段只受层开关控制）
+#   default      当运行时状态未提供该字段时的标称回退值（建模简化，报告须注明）
+semantic_code:
+  c:                        # 下行任务级指令：端侧不提炼，原样硬保障（C1）
+    lat:   {bits: 32, layer: waypoint, quant: true}
+    lon:   {bits: 32, layer: waypoint, quant: true}
+    alt_m: {bits: 20, layer: waypoint, quant: true}
+  s:                        # 上行监管报送（GB 46750，≤1 Hz）
+    lat:   {bits: 32, layer: position, quant: true}
+    lon:   {bits: 32, layer: position, quant: true}
+    alt_m: {bits: 20, layer: position, quant: true}
+    # fix_type：定位解类型（0=无解 2=2D 3=3D 6=RTK 固定解），是判定位置
+    # 可用性的首要依据。枚举量，不随 φ 量化；与 lat/lon 同属 position 层，
+    # 门槛 0.0 → 任何可部署配置下恒在。
+    fix_type: {bits: 4, layer: position, quant: false, default: 3}
+    v_n:   {bits: 12, layer: velocity, quant: true}
+    v_e:   {bits: 12, layer: velocity, quant: true}
+    v_d:   {bits: 12, layer: velocity, quant: true}
+    roll:  {bits: 12, layer: attitude, quant: true}
+    pitch: {bits: 12, layer: attitude, quant: true}
+    yaw:   {bits: 12, layer: attitude, quant: true}
+    battery_pct: {bits: 7, layer: power, quant: true}
+  t:                        # 上行平台健康与状态语义（事件触发 + 0.2 Hz 心跳）
+    link_status:  {bits: 1,  layer: link,      quant: false, default: 1}
+    estimator_conf: {bits: 8, layer: estimator, quant: true,  default: 1.0}
+    pos_accuracy: {bits: 8,  layer: estimator, quant: true,  default: 0.5}
+    test_ratio:   {bits: 8,  layer: estimator, quant: true,  default: 0.5}
+    flags:        {bits: 4,  layer: estimator, quant: false, default: 0}
+    sensor_ok:    {bits: 1,  layer: sensors,   quant: false, default: 1}
+    power_ok:     {bits: 1,  layer: sensors,   quant: false, default: 1}
+    voltage5v_v:  {bits: 10, layer: sensors,   quant: true,  default: 5.0}
+    landed:       {bits: 1,  layer: landing,   quant: false, default: 1}
+    in_descend:   {bits: 1,  layer: landing,   quant: false, default: 0}
+
+# 语义层的纳入门槛：φ ≥ threshold 时该层纳入
+layer_thresholds:
+  position: 0.0
+  velocity: 0.30
+  attitude: 0.55
+  power:    0.85
+  waypoint: 0.0
+  link:      0.0
+  estimator: 0.20
+  sensors:   0.50
+  landing:   0.80
+
+# 业务类别元信息（kind/priority 与 W3 语义消息模型一致）
+business:
+  c: {b_s2: 257.1, kind: WAYPOINT, priority: 10, period_s: null}
+  s: {b_s2: 259.7, kind: REPORT,   priority: 5,  period_s: 1.0}
+  t: {b_s2: 67.4,  kind: HEALTH,   priority: 3,  period_s: 5.0}

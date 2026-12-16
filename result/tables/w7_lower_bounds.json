@@ -1,0 +1,37 @@
+{
+  "a": {
+    "thr_0.95": 400.0,
+    "thr_0.90": 400.0,
+    "max_value": 1.0,
+    "reached": true,
+    "note": ""
+  },
+  "b": {
+    "thr_0.95": 12000.0,
+    "thr_0.90": 12000.0,
+    "max_value": 1.0,
+    "reached": true,
+    "note": ""
+  },
+  "c": {
+    "thr_0.95": 120000.0,
+    "thr_0.90": 80000.0,
+    "max_value": 1.0,
+    "reached": true,
+    "note": ""
+  },
+  "d1": {
+    "thr_0.95": 600.0,
+    "thr_0.90": 400.0,
+    "max_value": 1.0,
+    "reached": true,
+    "note": ""
+  },
+  "d2": {
+    "thr_0.95": 120000.0,
+    "thr_0.90": 80000.0,
+    "max_value": 1.0,
+    "reached": true,
+    "note": ""
+  }
+}

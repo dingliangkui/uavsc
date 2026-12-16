@@ -1,0 +1,1880 @@
+{
+  "n_logs": 10,
+  "logs": [
+    "clover12_15_47_40.ulg",
+    "clover13_15_47_40.ulg",
+    "clover14_15_47_40.ulg",
+    "example_flight_log.ulg",
+    "Fixed_Wing_685772fc_8426s.ulg",
+    "Hexarotor_bdfcc0b5_9492s.ulg",
+    "Octorotor_e8ffcc8f_8293s.ulg",
+    "Quadrotor_0f628a0e_4551s.ulg",
+    "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+    "VTOL_Standard_da6fb80b_8581s.ulg"
+  ],
+  "phi_required_fields": 70,
+  "common_coverage_size": 33,
+  "H1": {
+    "holds": true,
+    "statistic": 0.8895220132822099,
+    "threshold": 0.3,
+    "detail": "共 13 个最小充分 topic，冗余率范围 [0.663, 1.000]，中位数 0.929",
+    "rho": {
+      "vehicle_gps_position": 0.6633,
+      "vehicle_attitude": 0.822,
+      "vehicle_status": 0.9587,
+      "battery_status": 0.8761,
+      "vehicle_local_position": 0.8124,
+      "estimator_status": 0.8982,
+      "sensors_status_imu": 1.0,
+      "system_power": 0.9289,
+      "esc_status": 0.9784,
+      "telemetry_status": 0.9674,
+      "vehicle_land_detected": 0.9921,
+      "vehicle_command": 0.9659,
+      "trajectory_setpoint": 0.7005
+    }
+  },
+  "H2": {
+    "A 逐文件 | R": {
+      "holds": false,
+      "min": 0.5,
+      "mean": 0.7182270783759855,
+      "n_pairs": 45,
+      "detail": "10 个A 逐文件·口径R共 45 对比较，Jaccard 最小 0.500、均值 0.718；最差对 clover12_15_47_40.ulg↔example_flight_log.ulg (|S*|=61/44, 交集 35)",
+      "pairs": [
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "jaccard": 0.8666666666666667,
+          "na": 45,
+          "nb": 39,
+          "n_inter": 39
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.8888888888888888,
+          "na": 45,
+          "nb": 40,
+          "n_inter": 40
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.640625,
+          "na": 45,
+          "nb": 60,
+          "n_inter": 41
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.6515151515151515,
+          "na": 45,
+          "nb": 64,
+          "n_inter": 43
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 45,
+          "nb": 45,
+          "n_inter": 45
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.78,
+          "na": 45,
+          "nb": 44,
+          "n_inter": 39
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.975,
+          "na": 39,
+          "nb": 40,
+          "n_inter": 39
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.65,
+          "na": 39,
+          "nb": 60,
+          "n_inter": 39
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.5606060606060606,
+          "na": 39,
+          "nb": 64,
+          "n_inter": 37
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.8666666666666667,
+          "na": 39,
+          "nb": 45,
+          "n_inter": 39
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.5384615384615384,
+          "na": 39,
+          "nb": 61,
+          "n_inter": 35
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.5384615384615384,
+          "na": 39,
+          "nb": 61,
+          "n_inter": 35
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.5384615384615384,
+          "na": 39,
+          "nb": 61,
+          "n_inter": 35
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.8863636363636364,
+          "na": 39,
+          "nb": 44,
+          "n_inter": 39
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.639344262295082,
+          "na": 40,
+          "nb": 60,
+          "n_inter": 39
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.5757575757575758,
+          "na": 40,
+          "nb": 64,
+          "n_inter": 38
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.8888888888888888,
+          "na": 40,
+          "nb": 45,
+          "n_inter": 40
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.5538461538461539,
+          "na": 40,
+          "nb": 61,
+          "n_inter": 36
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.5538461538461539,
+          "na": 40,
+          "nb": 61,
+          "n_inter": 36
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.5538461538461539,
+          "na": 40,
+          "nb": 61,
+          "n_inter": 36
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.8666666666666667,
+          "na": 40,
+          "nb": 44,
+          "n_inter": 39
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.7714285714285715,
+          "na": 60,
+          "nb": 64,
+          "n_inter": 54
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.640625,
+          "na": 60,
+          "nb": 45,
+          "n_inter": 41
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.8615384615384616,
+          "na": 60,
+          "nb": 61,
+          "n_inter": 56
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.8615384615384616,
+          "na": 60,
+          "nb": 61,
+          "n_inter": 56
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.8615384615384616,
+          "na": 60,
+          "nb": 61,
+          "n_inter": 56
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.6,
+          "na": 60,
+          "nb": 44,
+          "n_inter": 39
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.6515151515151515,
+          "na": 64,
+          "nb": 45,
+          "n_inter": 43
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.7857142857142857,
+          "na": 64,
+          "nb": 61,
+          "n_inter": 55
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.7857142857142857,
+          "na": 64,
+          "nb": 61,
+          "n_inter": 55
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.7857142857142857,
+          "na": 64,
+          "nb": 61,
+          "n_inter": 55
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.6363636363636364,
+          "na": 64,
+          "nb": 44,
+          "n_inter": 42
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.6307692307692307,
+          "na": 45,
+          "nb": 61,
+          "n_inter": 41
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.78,
+          "na": 45,
+          "nb": 44,
+          "n_inter": 39
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 61,
+          "nb": 61,
+          "n_inter": 61
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 61,
+          "nb": 61,
+          "n_inter": 61
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5,
+          "na": 61,
+          "nb": 44,
+          "n_inter": 35
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 61,
+          "nb": 61,
+          "n_inter": 61
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5,
+          "na": 61,
+          "nb": 44,
+          "n_inter": 35
+        },
+        {
+          "a": "clover14_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5,
+          "na": 61,
+          "nb": 44,
+          "n_inter": 35
+        }
+      ]
+    },
+    "A 逐文件 | E": {
+      "holds": false,
+      "min": 0.35714285714285715,
+      "mean": 0.6014898030970537,
+      "n_pairs": 45,
+      "detail": "10 个A 逐文件·口径E共 45 对比较，Jaccard 最小 0.357、均值 0.601；最差对 Hexarotor_bdfcc0b5_9492s.ulg↔example_flight_log.ulg (|S*|=20/18, 交集 10)",
+      "pairs": [
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "jaccard": 0.7037037037037037,
+          "na": 26,
+          "nb": 20,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.7096774193548387,
+          "na": 26,
+          "nb": 27,
+          "n_inter": 22
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.5588235294117647,
+          "na": 26,
+          "nb": 27,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.6388888888888888,
+          "na": 26,
+          "nb": 33,
+          "n_inter": 23
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.7741935483870968,
+          "na": 26,
+          "nb": 29,
+          "n_inter": 24
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.59375,
+          "na": 26,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.59375,
+          "na": 26,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.59375,
+          "na": 26,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.4666666666666667,
+          "na": 26,
+          "nb": 18,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.6206896551724138,
+          "na": 20,
+          "nb": 27,
+          "n_inter": 18
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.5161290322580645,
+          "na": 20,
+          "nb": 27,
+          "n_inter": 16
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.5142857142857142,
+          "na": 20,
+          "nb": 33,
+          "n_inter": 18
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.6333333333333333,
+          "na": 20,
+          "nb": 29,
+          "n_inter": 19
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.45161290322580644,
+          "na": 20,
+          "nb": 25,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.45161290322580644,
+          "na": 20,
+          "nb": 25,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.45161290322580644,
+          "na": 20,
+          "nb": 25,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.35714285714285715,
+          "na": 20,
+          "nb": 18,
+          "n_inter": 10
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.6363636363636364,
+          "na": 27,
+          "nb": 27,
+          "n_inter": 21
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.6666666666666666,
+          "na": 27,
+          "nb": 33,
+          "n_inter": 24
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.8064516129032258,
+          "na": 27,
+          "nb": 29,
+          "n_inter": 25
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.625,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 20
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.625,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 20
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.625,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 20
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5517241379310345,
+          "na": 27,
+          "nb": 18,
+          "n_inter": 16
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.5384615384615384,
+          "na": 27,
+          "nb": 33,
+          "n_inter": 21
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.5555555555555556,
+          "na": 27,
+          "nb": 29,
+          "n_inter": 20
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.6774193548387096,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 21
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.6774193548387096,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 21
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.6774193548387096,
+          "na": 27,
+          "nb": 25,
+          "n_inter": 21
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.40625,
+          "na": 27,
+          "nb": 18,
+          "n_inter": 13
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.7714285714285715,
+          "na": 33,
+          "nb": 29,
+          "n_inter": 27
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.45,
+          "na": 33,
+          "nb": 25,
+          "n_inter": 18
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.45,
+          "na": 33,
+          "nb": 25,
+          "n_inter": 18
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.45,
+          "na": 33,
+          "nb": 25,
+          "n_inter": 18
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.4166666666666667,
+          "na": 33,
+          "nb": 18,
+          "n_inter": 15
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.5428571428571428,
+          "na": 29,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.5428571428571428,
+          "na": 29,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.5428571428571428,
+          "na": 29,
+          "nb": 25,
+          "n_inter": 19
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.42424242424242425,
+          "na": 29,
+          "nb": 18,
+          "n_inter": 14
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 25,
+          "nb": 25,
+          "n_inter": 25
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 25,
+          "nb": 25,
+          "n_inter": 25
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5925925925925926,
+          "na": 25,
+          "nb": 18,
+          "n_inter": 16
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 25,
+          "nb": 25,
+          "n_inter": 25
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5925925925925926,
+          "na": 25,
+          "nb": 18,
+          "n_inter": 16
+        },
+        {
+          "a": "clover14_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5925925925925926,
+          "na": 25,
+          "nb": 18,
+          "n_inter": 16
+        }
+      ]
+    },
+    "B 共同覆盖 | R": {
+      "holds": true,
+      "min": 1.0,
+      "mean": 1.0,
+      "n_pairs": 45,
+      "detail": "10 个B 共同覆盖·口径R共 45 对比较，Jaccard 最小 1.000、均值 1.000；最差对 Fixed_Wing_685772fc_8426s.ulg↔Hexarotor_bdfcc0b5_9492s.ulg (|S*|=33/33, 交集 33)",
+      "pairs": [
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        },
+        {
+          "a": "clover14_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 1.0,
+          "na": 33,
+          "nb": 33,
+          "n_inter": 33
+        }
+      ]
+    },
+    "B 共同覆盖 | E": {
+      "holds": false,
+      "min": 0.43478260869565216,
+      "mean": 0.7160301137402587,
+      "n_pairs": 45,
+      "detail": "10 个B 共同覆盖·口径E共 45 对比较，Jaccard 最小 0.435、均值 0.716；最差对 Hexarotor_bdfcc0b5_9492s.ulg↔example_flight_log.ulg (|S*|=17/16, 交集 10)",
+      "pairs": [
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "jaccard": 0.7272727272727273,
+          "na": 21,
+          "nb": 17,
+          "n_inter": 16
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.76,
+          "na": 21,
+          "nb": 23,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.6956521739130435,
+          "na": 21,
+          "nb": 18,
+          "n_inter": 16
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.6428571428571429,
+          "na": 21,
+          "nb": 25,
+          "n_inter": 18
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.7307692307692307,
+          "na": 21,
+          "nb": 24,
+          "n_inter": 19
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.8181818181818182,
+          "na": 21,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.8181818181818182,
+          "na": 21,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.8181818181818182,
+          "na": 21,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "Fixed_Wing_685772fc_8426s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.6086956521739131,
+          "na": 21,
+          "nb": 16,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Octorotor_e8ffcc8f_8293s.ulg",
+          "jaccard": 0.6,
+          "na": 17,
+          "nb": 23,
+          "n_inter": 15
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.5909090909090909,
+          "na": 17,
+          "nb": 18,
+          "n_inter": 13
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.5555555555555556,
+          "na": 17,
+          "nb": 25,
+          "n_inter": 15
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.64,
+          "na": 17,
+          "nb": 24,
+          "n_inter": 16
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.6363636363636364,
+          "na": 17,
+          "nb": 19,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.6363636363636364,
+          "na": 17,
+          "nb": 19,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.6363636363636364,
+          "na": 17,
+          "nb": 19,
+          "n_inter": 14
+        },
+        {
+          "a": "Hexarotor_bdfcc0b5_9492s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.43478260869565216,
+          "na": 17,
+          "nb": 16,
+          "n_inter": 10
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Quadrotor_0f628a0e_4551s.ulg",
+          "jaccard": 0.7083333333333334,
+          "na": 23,
+          "nb": 18,
+          "n_inter": 17
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.7777777777777778,
+          "na": 23,
+          "nb": 25,
+          "n_inter": 21
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.88,
+          "na": 23,
+          "nb": 24,
+          "n_inter": 22
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.8260869565217391,
+          "na": 23,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.8260869565217391,
+          "na": 23,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.8260869565217391,
+          "na": 23,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "Octorotor_e8ffcc8f_8293s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.625,
+          "na": 23,
+          "nb": 16,
+          "n_inter": 15
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "jaccard": 0.72,
+          "na": 18,
+          "nb": 25,
+          "n_inter": 18
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.68,
+          "na": 18,
+          "nb": 24,
+          "n_inter": 17
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.7619047619047619,
+          "na": 18,
+          "nb": 19,
+          "n_inter": 16
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.7619047619047619,
+          "na": 18,
+          "nb": 19,
+          "n_inter": 16
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.7619047619047619,
+          "na": 18,
+          "nb": 19,
+          "n_inter": 16
+        },
+        {
+          "a": "Quadrotor_0f628a0e_4551s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5454545454545454,
+          "na": 18,
+          "nb": 16,
+          "n_inter": 12
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "jaccard": 0.8148148148148148,
+          "na": 25,
+          "nb": 24,
+          "n_inter": 22
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.6296296296296297,
+          "na": 25,
+          "nb": 19,
+          "n_inter": 17
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.6296296296296297,
+          "na": 25,
+          "nb": 19,
+          "n_inter": 17
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.6296296296296297,
+          "na": 25,
+          "nb": 19,
+          "n_inter": 17
+        },
+        {
+          "a": "Tiltrotor_VTOL_fb8a3c3f_4236s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5185185185185185,
+          "na": 25,
+          "nb": 16,
+          "n_inter": 14
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover12_15_47_40.ulg",
+          "jaccard": 0.72,
+          "na": 24,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 0.72,
+          "na": 24,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 0.72,
+          "na": 24,
+          "nb": 19,
+          "n_inter": 18
+        },
+        {
+          "a": "VTOL_Standard_da6fb80b_8581s.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.5384615384615384,
+          "na": 24,
+          "nb": 16,
+          "n_inter": 14
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover13_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 19,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 19,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "clover12_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.75,
+          "na": 19,
+          "nb": 16,
+          "n_inter": 15
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "clover14_15_47_40.ulg",
+          "jaccard": 1.0,
+          "na": 19,
+          "nb": 19,
+          "n_inter": 19
+        },
+        {
+          "a": "clover13_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.75,
+          "na": 19,
+          "nb": 16,
+          "n_inter": 15
+        },
+        {
+          "a": "clover14_15_47_40.ulg",
+          "b": "example_flight_log.ulg",
+          "jaccard": 0.75,
+          "na": 19,
+          "nb": 16,
+          "n_inter": 15
+        }
+      ]
+    },
+    "C 飞行阶段 | R": {
+      "holds": true,
+      "min": 1.0,
+      "mean": 1.0,
+      "n_pairs": 6,
+      "detail": "4 个C 飞行阶段·口径R共 6 对比较，Jaccard 最小 1.000、均值 1.000；最差对 下降↔地面 (|S*|=70/70, 交集 70)",
+      "pairs": [
+        {
+          "a": "下降",
+          "b": "地面",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "下降",
+          "b": "巡航/悬停",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "下降",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "地面",
+          "b": "巡航/悬停",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "地面",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "巡航/悬停",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        }
+      ]
+    },
+    "C 飞行阶段 | E": {
+      "holds": false,
+      "min": 0.7631578947368421,
+      "mean": 0.8095647773279353,
+      "n_pairs": 6,
+      "detail": "4 个C 飞行阶段·口径E共 6 对比较，Jaccard 最小 0.763、均值 0.810；最差对 下降↔爬升 (|S*|=32/35, 交集 29)",
+      "pairs": [
+        {
+          "a": "下降",
+          "b": "地面",
+          "jaccard": 0.7692307692307693,
+          "na": 32,
+          "nb": 37,
+          "n_inter": 30
+        },
+        {
+          "a": "下降",
+          "b": "巡航/悬停",
+          "jaccard": 0.775,
+          "na": 32,
+          "nb": 39,
+          "n_inter": 31
+        },
+        {
+          "a": "下降",
+          "b": "爬升",
+          "jaccard": 0.7631578947368421,
+          "na": 32,
+          "nb": 35,
+          "n_inter": 29
+        },
+        {
+          "a": "地面",
+          "b": "巡航/悬停",
+          "jaccard": 0.9,
+          "na": 37,
+          "nb": 39,
+          "n_inter": 36
+        },
+        {
+          "a": "地面",
+          "b": "爬升",
+          "jaccard": 0.8,
+          "na": 37,
+          "nb": 35,
+          "n_inter": 32
+        },
+        {
+          "a": "巡航/悬停",
+          "b": "爬升",
+          "jaccard": 0.85,
+          "na": 39,
+          "nb": 35,
+          "n_inter": 34
+        }
+      ]
+    },
+    "D 阶段·类别 | R": {
+      "holds": true,
+      "min": 1.0,
+      "mean": 1.0,
+      "n_pairs": 6,
+      "detail": "4 个D 阶段·类别·口径R共 6 对比较，Jaccard 最小 1.000、均值 1.000；最差对 下降↔地面 (|S*|=70/70, 交集 70)",
+      "pairs": [
+        {
+          "a": "下降",
+          "b": "地面",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "下降",
+          "b": "巡航/悬停",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "下降",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "地面",
+          "b": "巡航/悬停",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "地面",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        },
+        {
+          "a": "巡航/悬停",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 70,
+          "nb": 70,
+          "n_inter": 70
+        }
+      ]
+    },
+    "D 阶段·类别 | E": {
+      "holds": false,
+      "min": 0.8888888888888888,
+      "mean": 0.9444444444444443,
+      "n_pairs": 6,
+      "detail": "4 个D 阶段·类别·口径E共 6 对比较，Jaccard 最小 0.889、均值 0.944；最差对 下降↔地面 (|S*|=8/9, 交集 8)",
+      "pairs": [
+        {
+          "a": "下降",
+          "b": "地面",
+          "jaccard": 0.8888888888888888,
+          "na": 8,
+          "nb": 9,
+          "n_inter": 8
+        },
+        {
+          "a": "下降",
+          "b": "巡航/悬停",
+          "jaccard": 0.8888888888888888,
+          "na": 8,
+          "nb": 9,
+          "n_inter": 8
+        },
+        {
+          "a": "下降",
+          "b": "爬升",
+          "jaccard": 0.8888888888888888,
+          "na": 8,
+          "nb": 9,
+          "n_inter": 8
+        },
+        {
+          "a": "地面",
+          "b": "巡航/悬停",
+          "jaccard": 1.0,
+          "na": 9,
+          "nb": 9,
+          "n_inter": 9
+        },
+        {
+          "a": "地面",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 9,
+          "nb": 9,
+          "n_inter": 9
+        },
+        {
+          "a": "巡航/悬停",
+          "b": "爬升",
+          "jaccard": 1.0,
+          "na": 9,
+          "nb": 9,
+          "n_inter": 9
+        }
+      ]
+    }
+  },
+  "H2_conclusion": {
+    "严格口径(集合相等)成立": true,
+    "Φ-必要口径(R)最佳构造": "B 共同覆盖",
+    "Φ-必要口径(R)最优 Jaccard": 1.0,
+    "Φ-必要口径(R)判定": "成立",
+    "经验可压缩口径(E)最佳构造": "D 阶段·类别",
+    "经验可压缩口径(E)最优 Jaccard": 0.889,
+    "经验可压缩口径(E)判定": "不成立",
+    "含义": "Φ-必要口径成立 ⇒ 监管必需字段集跨场景不变，固定语义配置库可行；经验可压缩口径不成立 ⇒ 提炼后在**活动度/飞行阶段**上仍有差异，配置库须按阶段参数化（解决 5.6 的 H2 前提风险）。"
+  },
+  "conditional_fields": [
+    {
+      "字段": "esc_status:esc[0].esc_errorcount",
+      "语义类别": "动力执行",
+      "纳入场景": "地面、巡航/悬停",
+      "缺席场景": "爬升、下降",
+      "出现数": 2,
+      "场景数": 4
+    },
+    {
+      "字段": "estimator_status:filter_fault_flags",
+      "语义类别": "估计器",
+      "纳入场景": "爬升",
+      "缺席场景": "地面、下降、巡航/悬停",
+      "出现数": 1,
+      "场景数": 4
+    },
+    {
+      "字段": "telemetry_status:rx_message_lost_rate",
+      "语义类别": "链路",
+      "纳入场景": "地面、爬升、巡航/悬停",
+      "缺席场景": "下降",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "telemetry_status:rx_packet_drop_count",
+      "语义类别": "链路",
+      "纳入场景": "地面、巡航/悬停",
+      "缺席场景": "爬升、下降",
+      "出现数": 2,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_command:param4",
+      "语义类别": "指令",
+      "纳入场景": "地面、爬升、巡航/悬停",
+      "缺席场景": "下降",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_command:param5",
+      "语义类别": "指令",
+      "纳入场景": "爬升、巡航/悬停",
+      "缺席场景": "地面、下降",
+      "出现数": 2,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_command:param6",
+      "语义类别": "指令",
+      "纳入场景": "地面、爬升、巡航/悬停",
+      "缺席场景": "下降",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_command:param7",
+      "语义类别": "指令",
+      "纳入场景": "地面、爬升、巡航/悬停",
+      "缺席场景": "下降",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_land_detected:ground_contact",
+      "语义类别": "起降",
+      "纳入场景": "爬升、下降、巡航/悬停",
+      "缺席场景": "地面",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_land_detected:in_descend",
+      "语义类别": "起降",
+      "纳入场景": "地面、下降",
+      "缺席场景": "爬升、巡航/悬停",
+      "出现数": 2,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_land_detected:maybe_landed",
+      "语义类别": "起降",
+      "纳入场景": "下降、巡航/悬停",
+      "缺席场景": "地面、爬升",
+      "出现数": 2,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_status:arming_state",
+      "语义类别": "运行状态",
+      "纳入场景": "地面、下降、巡航/悬停",
+      "缺席场景": "爬升",
+      "出现数": 3,
+      "场景数": 4
+    },
+    {
+      "字段": "vehicle_status:failsafe",
+      "语义类别": "运行状态",
+      "纳入场景": "地面、巡航/悬停",
+      "缺席场景": "爬升、下降",
+      "出现数": 2,
+      "场景数": 4
+    }
+  ],
+  "H3": {
+    "holds": true,
+    "statistic": 0.7587286505916746,
+    "threshold": 1.0,
+    "detail": "时延 0.0364 ms（预算 250 ms）；算力 0.759 TOPS（预算 1.00 TOPS）",
+    "latency_ms": 0.036388749998877756,
+    "tops": 0.7587286505916746,
+    "note": "时延/算力为 W3.6 提炼模块的仿真代理值，非 RK3588 实测；算力取最小工作点 φ=(0.277,0.92,0)（t 类不投入提炼算力），按三档中最不利的 1.0 TOPS 档判定；若 t 类亦按 φ=1 全量提炼则为 1.459 TOPS。时延为 x86 wall-clock 量，随机器负载在 0.035–0.041 ms 波动，文档取 0.037 ms 为代表值；本项字段为单次实测，不作复现基准"
+  },
+  "consistency_with_w5": {
+    "pass": true,
+    "max_bits_diff": 0.0,
+    "max_rate_abs_diff": 0.0,
+    "max_cost_abs_diff": 0.0,
+    "checks": [
+      "bits(φ) = 3 + 13·φ 与 W5 quant_bits 逐点一致",
+      "b_k(φ) = b_s2·φ 与 W5 bits_of 一致",
+      "C_k(φ) = c0 + a·φ^g 与 W5 cost_of 一致"
+    ]
+  }
+}

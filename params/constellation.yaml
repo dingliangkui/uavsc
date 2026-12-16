@@ -1,0 +1,104 @@
+# 星座、链路与切换参数（W2）
+#
+# 依据
+#  ----
+#  * 3GPP TR 38.821 v16.0.0《Solutions for NR to support non-terrestrial
+#    networks》§6.1.1 —— LEO 轨道参数建议（600 km / 53°）
+#  * 开题报告约束 (C4) 卫星切换中断、(C5) 速率档位、(C7) 双通道资源
+#  * 文献 [17] 驻留时间对照：6.6 s（50 km 波束）/ 132 s（1000 km 波束）
+#  * 文献 [25] 切换中断对照：周期 ≈15 s，单次中断 139–384 ms
+#
+# 口径说明
+#  --------
+#  本文件只承载 **轨道 / 几何 / 链路 / 切换** 参数。
+#  速率档位 R={400,600,1200,2400} bps 与北斗帧长（14000/560 bit）
+#  以 `params/overhead.yaml` 为**单一数据源**，此处不重复定义——
+#  W2 代码通过 OverheadModel 读取，避免两处数值漂移。
+
+meta:
+  source: "3GPP TR 38.821 §6.1.1 + 开题报告第二/三章 + 文献 [17][25]"
+  frozen: false          # 由 scripts/freeze_lt.py 在 M1 冻结时置 true
+
+# ---- 轨道 ----
+orbit:
+  altitude_km: 600.0            # 3GPP TR 38.821 LEO 基线高度
+  inclination_deg: 53.0         # 3GPP TR 38.821 LEO 基线倾角
+  raan_deg: 0.0                 # 升交点赤经（W2 单星场景，取 0）
+  u0_deg: 0.0                   # 初相纬度幅角
+  # 物理常数（WGS-84 / EGM 常用值）
+  gm_m3_s2: 3.986004418e14      # 地球引力常数 GM
+  earth_radius_km: 6371.0       # 地球平均半径（球近似）
+  earth_omega_rad_s: 7.2921159e-5   # 地球自转角速度
+
+# ---- 低空节点（无人机 / 监管锚点）----
+# 简化：W2 用固定地面节点建链路状态过程；低空无人机速度（≤30 m/s）
+# 相对卫星星下点速度（≈6.6 km/s）是小量，位置变化为二阶效应，
+# 留待 W3 接入真实轨迹后再细化。
+node:
+  name: "雄安低空监管节点"
+  lat_deg: 38.99
+  lon_deg: 116.00
+  alt_km: 0.0                   # 低空目标按海平面近似（偏差 <0.2%）
+
+# ---- 接入几何 ----
+access:
+  el_min_deg: 10.0              # 最低服务仰角；低于此值不建立链路
+  beam_diameters_km: [50.0, 1000.0]   # 与文献 [17] 对照的两种波束口径
+
+# ---- 星地链路 ----
+link:
+  freq_ghz: 2.0                 # S 波段（低空监管数传常用频段）
+  bandwidth_hz: 1.0e6
+  tx_power_dbw: 2.0             # 机载终端发射功率 ≈1.6 W
+  tx_gain_dbi: 0.0              # 低增益天线（轻量化约束）
+  rx_gain_dbi: 10.0             # 卫星接收增益（宽波束覆盖）
+  noise_temp_k: 700.0           # 接收系统噪声温度（含天线噪声）
+  # 大气衰减：按仰角插值（天顶衰减 0.3 dB，低仰角增强）
+  atm_zenith_db: 0.3
+  atm_el_weight: 0.55           # 衰减 ∝ 1/sin(el)^weight，低仰角惩罚
+  # C/N0 测量噪声标准差（dB）。真实系统的 C/N0 由有限带宽估计得到，
+  # 存在 ±1 dB 量级起伏；这是档位在门限附近抖动的物理来源，
+  # 也是 W2.3 迟滞实验的必要输入。
+  cn0_noise_std_db: 0.6
+  # 噪声相关时间（s）：C/N0 估计窗通常几十至几百毫秒，
+  # 故噪声非逐点独立。用 AR(1) 建模，避免高估抖动频率。
+  cn0_noise_corr_s: 0.2
+
+# ---- 速率档位选择（约束 C5）----
+# 三重判据：仰角门限 + C/N0 门限 + 迟滞。
+# 口径说明：C/N0 门限含**工程保护余量**——相对 Eb/N0 理论值
+# （400 bps @10 dB ≈ 36 dBHz）保留约 10 dB，用于吸收雨衰、指向误差、
+# 多径等未建模损耗。2027 年样机到位后按实测 MCS 曲线收紧。
+rate_selection:
+  tiers_bps: [400, 600, 1200, 2400]
+  # 各档位对应的最低仰角（度），与 tiers 一一对应
+  el_thresholds_deg: [10.0, 15.0, 25.0, 40.0]
+  # 各档位对应的最低 C/N0（dBHz），与 tiers 一一对应
+  cn0_thresholds_db_hz: [45.0, 49.0, 52.0, 55.0]
+  # 迟滞：升档须越过该余量，降档须跌破该余量（滞环带内保持当前档）
+  hysteresis_db: 1.5
+  hysteresis_deg: 2.0
+
+# ---- 卫星切换中断（约束 C4）----
+handover:
+  period_s: 15.0                # 周期切换间隔（文献 [25]）
+  outage_ms_min: 139.0          # 单次中断下限
+  outage_ms_max: 384.0          # 单次中断上限
+  outage_dist: "uniform"        # 中断时长分布：uniform | lognormal
+  predictable: true             # 可由星历提前预测（驱动 almanac 方法实现）
+  predict_lead_s: 5.0           # 中断前预置提前量（供 W5 预发送使用）
+
+# ---- 链路可用性 a(t) ----
+availability:
+  # a(t) = 1 当且仅当：仰角达标 ∧ C/N0 达标 ∧ 不在切换中断窗口
+  require_elevation: true
+  require_cn0: true
+  require_no_outage: true
+
+# ---- 北斗短报文通道运行参数（约束 C7）----
+# 注意：**帧长**（14000 / 560 bit）以 params/overhead.yaml 为单一数据源，
+# 此处不重复定义；本段只承载通道的**运行参数**。
+beidou:
+  max_frames_per_min: 1.0        # 准入频次上限（保守取值）
+  weak_ack: true                 # 弱确认机制（不可靠回执）
+  ack_success_prob: 0.85         # 弱确认下的回执成功率（量级估算）

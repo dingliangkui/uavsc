@@ -1,0 +1,151 @@
+{
+  "frozen": true,
+  "version": "a0a3a2763825",
+  "tag": "lt",
+  "fields": [
+    "t_s",
+    "el_deg",
+    "range_km",
+    "fspl_db",
+    "cn0_db_hz",
+    "outage",
+    "available",
+    "rate_bps"
+  ],
+  "event_fields": [
+    "c",
+    "s",
+    "t"
+  ],
+  "params": {
+    "duration_s": 1200.0,
+    "dt_s": 0.02,
+    "seed": 20261012,
+    "constellation_relay": true,
+    "outage_at_pass_boundary": true
+  },
+  "orbit": {
+    "altitude_km": 600.0,
+    "inclination_deg": 53.0,
+    "raan_deg": 0.0,
+    "u0_deg": 0.0,
+    "gm_m3_s2": 398600441800000.0,
+    "earth_radius_km": 6371.0,
+    "earth_omega_rad_s": 7.2921159e-05
+  },
+  "node": {
+    "lat_deg": 38.99,
+    "lon_deg": 116.0,
+    "alt_km": 0.0,
+    "name": "雄安低空监管节点"
+  },
+  "link": {
+    "freq_ghz": 2.0,
+    "bandwidth_hz": 1000000.0,
+    "tx_power_dbw": 2.0,
+    "tx_gain_dbi": 0.0,
+    "rx_gain_dbi": 10.0,
+    "noise_temp_k": 700.0,
+    "atm_zenith_db": 0.3,
+    "atm_el_weight": 0.55,
+    "cn0_noise_std_db": 0.6,
+    "cn0_noise_corr_s": 0.2
+  },
+  "rate": {
+    "tiers_bps": [
+      400.0,
+      600.0,
+      1200.0,
+      2400.0
+    ],
+    "el_thresholds_deg": [
+      10.0,
+      15.0,
+      25.0,
+      40.0
+    ],
+    "cn0_thresholds_db_hz": [
+      45.0,
+      49.0,
+      52.0,
+      55.0
+    ],
+    "hysteresis_db": 1.5,
+    "hysteresis_deg": 2.0,
+    "none_code": 0.0
+  },
+  "handover": {
+    "period_s": 15.0,
+    "outage_ms_min": 139.0,
+    "outage_ms_max": 384.0,
+    "outage_dist": "uniform",
+    "predictable": true,
+    "predict_lead_s": 5.0,
+    "phase_s": 0.0
+  },
+  "traffic": {
+    "command": {
+      "event_rate_hz": 0.0039,
+      "cluster_frac": 0.7,
+      "cluster_size_mean": 6.0,
+      "cluster_size_sigma": 0.8,
+      "intra_cluster_rate_hz": 30.0
+    },
+    "report": {
+      "period_s": 1.0,
+      "jitter_s": 0.0
+    },
+    "task": {
+      "event_rate_hz": 0.5,
+      "heartbeat_period_s": 5.0
+    }
+  },
+  "summary": {
+    "version": "a0a3a2763825",
+    "duration_s": 1200.0,
+    "n_slot": 60001,
+    "el_min_deg": 9.924726753351443,
+    "el_max_deg": 54.76643673047154,
+    "el_mean_deg": 28.495674879878184,
+    "cn0_min_db_hz": 45.58007050197588,
+    "cn0_max_db_hz": 58.27461725030641,
+    "cn0_mean_db_hz": 51.742960266171885,
+    "outage_count": 80,
+    "outage_duty_cycle": 0.01869968833852769,
+    "available_frac": 0.9800836652722454,
+    "fail_elevation_frac": 0.001399976667055549,
+    "fail_cn0_frac": 0.0,
+    "fail_outage_frac": 0.01869968833852769,
+    "rate_min_bps": 0.0,
+    "rate_max_bps": 2400.0,
+    "rate_mean_bps": 1036.2132509043972,
+    "tier_occupancy": [
+      {
+        "tier_bps": 400.0,
+        "seconds": 295.84000000000003,
+        "fraction": 0.2465292245129248
+      },
+      {
+        "tier_bps": 600.0,
+        "seconds": 353.28000000000003,
+        "fraction": 0.2943950934151098
+      },
+      {
+        "tier_bps": 1200.0,
+        "seconds": 315.32,
+        "fraction": 0.2627622872952117
+      },
+      {
+        "tier_bps": 2400.0,
+        "seconds": 213.14000000000001,
+        "fraction": 0.17761370643822605
+      },
+      {
+        "tier_bps": 0.0,
+        "seconds": 22.44,
+        "fraction": 0.01869968833852769
+      }
+    ],
+    "pass_duration_s": 518.0
+  }
+}

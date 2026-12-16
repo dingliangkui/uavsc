@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "phi_s_min": 0.92,
+  "s_top_layer_threshold": 0.85,
+  "C3_layer_protection": true,
+  "phi_c_min": 0.277,
+  "bits_at_phi_c_min": 6.601,
+  "w4_quant_b_hi": 6.599999999999998,
+  "C1_quant_threshold": true,
+  "active_s_layers_at_phi_s_min": [
+    "position",
+    "velocity",
+    "attitude",
+    "power"
+  ]
+}

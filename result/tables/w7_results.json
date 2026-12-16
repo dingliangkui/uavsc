@@ -1,0 +1,517 @@
+{
+  "7.1_fairness": {
+    "ok": true,
+    "n_arms": 5,
+    "arms": [
+      "a",
+      "b",
+      "c",
+      "d1",
+      "d2"
+    ],
+    "pairs": [
+      {
+        "a": "a",
+        "b": "b",
+        "mechanism": [
+          "alloc",
+          "distill",
+          "label",
+          "theta"
+        ],
+        "shared": []
+      },
+      {
+        "a": "a",
+        "b": "c",
+        "mechanism": [
+          "alloc",
+          "distill",
+          "label"
+        ],
+        "shared": []
+      },
+      {
+        "a": "a",
+        "b": "d1",
+        "mechanism": [
+          "alloc",
+          "label"
+        ],
+        "shared": []
+      },
+      {
+        "a": "a",
+        "b": "d2",
+        "mechanism": [
+          "distill",
+          "label"
+        ],
+        "shared": []
+      },
+      {
+        "a": "b",
+        "b": "c",
+        "mechanism": [
+          "distill",
+          "label",
+          "theta"
+        ],
+        "shared": []
+      },
+      {
+        "a": "b",
+        "b": "d1",
+        "mechanism": [
+          "distill",
+          "label",
+          "theta"
+        ],
+        "shared": []
+      },
+      {
+        "a": "b",
+        "b": "d2",
+        "mechanism": [
+          "alloc",
+          "distill",
+          "label",
+          "theta"
+        ],
+        "shared": []
+      },
+      {
+        "a": "c",
+        "b": "d1",
+        "mechanism": [
+          "distill",
+          "label"
+        ],
+        "shared": []
+      },
+      {
+        "a": "c",
+        "b": "d2",
+        "mechanism": [
+          "alloc",
+          "label"
+        ],
+        "shared": []
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "mechanism": [
+          "alloc",
+          "distill",
+          "label"
+        ],
+        "shared": []
+      }
+    ],
+    "offending": [],
+    "inconsistent_shared": {},
+    "n_pairs_checked": 10
+  },
+  "7.2_arms": {
+    "a": {
+      "key": "a",
+      "label": "(a) 完整方案：端侧语义提炼 + 保障型联合分配",
+      "n_slots": 600,
+      "c_cmd_success": 0.9833333333333333,
+      "c_latency_p95_s": 0.8251634489080913,
+      "c_delivery_frac": 1.0,
+      "s_compliance_strict": 0.9833333333333333,
+      "s_compliance_lenient": 0.9833333333333333,
+      "s_coverage": 0.9833333333333333,
+      "s_field_completeness": 0.9816410312281015,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.9833333333333333,
+      "task_value": 0.9182977370784653,
+      "deliverable_utility": 0.9182977370784653,
+      "feasible_frac": 0.9833333333333333,
+      "mean_bits_sent": 379.43644449641846,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 6.319392333327111,
+      "solve_ms_p99": 21.13047000033019,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 3,
+      "beidou_bits": 305.34610000000015,
+      "distill": "S2",
+      "alloc": "lyap",
+      "theta": 1.0,
+      "phi_fixed": null,
+      "within_budget": false
+    },
+    "b": {
+      "key": "b",
+      "label": "(b) 比特级压缩 + 静态优先级（工程做法）",
+      "n_slots": 600,
+      "c_cmd_success": 0.40166666666666667,
+      "c_latency_p95_s": 0.6516437849690533,
+      "c_delivery_frac": 0.25,
+      "s_compliance_strict": 0.0,
+      "s_compliance_lenient": 0.0,
+      "s_coverage": 0.007754969211081666,
+      "s_field_completeness": 1.0,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.0,
+      "task_value": 0.028309183762285077,
+      "deliverable_utility": 0.028309183762285077,
+      "feasible_frac": 0.40166666666666667,
+      "mean_bits_sent": 432.0205398774482,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 0.0012396666731243993,
+      "solve_ms_p99": 0.002301999779774631,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 0,
+      "beidou_bits": 0.0,
+      "distill": "S1",
+      "alloc": "static",
+      "theta": {
+        "c": 0.156984132569,
+        "s": 0.019306977289,
+        "t": 0.002682695795
+      },
+      "phi_fixed": null,
+      "within_budget": true
+    },
+    "c": {
+      "key": "c",
+      "label": "(c) 无语义基线：原始比特流 + 静态优先级",
+      "n_slots": 600,
+      "c_cmd_success": 0.0,
+      "c_latency_p95_s": Infinity,
+      "c_delivery_frac": 0.0,
+      "s_compliance_strict": 0.0,
+      "s_compliance_lenient": 0.0,
+      "s_coverage": 0.0,
+      "s_field_completeness": 0.0,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.0,
+      "task_value": 0.0,
+      "deliverable_utility": 0.0,
+      "feasible_frac": 0.0,
+      "mean_bits_sent": 0.0,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 0.000996333336236906,
+      "solve_ms_p99": 0.0023009997812550856,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 0,
+      "beidou_bits": 0.0,
+      "distill": "S0",
+      "alloc": "static",
+      "theta": 1.0,
+      "phi_fixed": null,
+      "within_budget": true
+    },
+    "d1": {
+      "key": "d1",
+      "label": "(d1) 消融：仅语义提炼，无保障型分配",
+      "n_slots": 600,
+      "c_cmd_success": 0.9716666666666667,
+      "c_latency_p95_s": 0.8251634489080913,
+      "c_delivery_frac": 1.0,
+      "s_compliance_strict": 0.9716666666666667,
+      "s_compliance_lenient": 0.9716666666666667,
+      "s_coverage": 0.9716666666666667,
+      "s_field_completeness": 0.9200000000000003,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.9716666666666667,
+      "task_value": 0.8489441046287176,
+      "deliverable_utility": 0.8489441046287176,
+      "feasible_frac": 0.9716666666666667,
+      "mean_bits_sent": 345.01360238888896,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 0.002176833324938343,
+      "solve_ms_p99": 0.0028060003978680414,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 0,
+      "beidou_bits": 0.0,
+      "distill": "S2",
+      "alloc": "static",
+      "theta": 1.0,
+      "phi_fixed": {
+        "c": 0.277,
+        "s": 0.92,
+        "t": 0.6666666666666666
+      },
+      "within_budget": true
+    },
+    "d2": {
+      "key": "d2",
+      "label": "(d2) 消融：仅保障型分配，无语义提炼",
+      "n_slots": 600,
+      "c_cmd_success": 0.0,
+      "c_latency_p95_s": Infinity,
+      "c_delivery_frac": 0.0,
+      "s_compliance_strict": 0.0,
+      "s_compliance_lenient": 0.0,
+      "s_coverage": 0.0,
+      "s_field_completeness": 0.0,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.0,
+      "task_value": 0.0,
+      "deliverable_utility": 0.0,
+      "feasible_frac": 0.0,
+      "mean_bits_sent": 0.0,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 1.6580054999947909,
+      "solve_ms_p99": 4.315150999868817,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 10,
+      "beidou_bits": 140000.0,
+      "distill": "S0",
+      "alloc": "lyap",
+      "theta": 1.0,
+      "phi_fixed": null,
+      "within_budget": true
+    },
+    "b_lyap": {
+      "key": "b_lyap",
+      "label": "(补充) S1 口径 + 保障型分配",
+      "n_slots": 600,
+      "c_cmd_success": 0.40166666666666667,
+      "c_latency_p95_s": 0.6516437849690533,
+      "c_delivery_frac": 0.25,
+      "s_compliance_strict": 0.0,
+      "s_compliance_lenient": 0.0,
+      "s_coverage": 0.007754969211081666,
+      "s_field_completeness": 1.0,
+      "caliber_delta": 0.0,
+      "t_delivery_frac": 0.0,
+      "task_value": 0.028309183762285077,
+      "deliverable_utility": 0.028309183762285077,
+      "feasible_frac": 0.40166666666666667,
+      "mean_bits_sent": 432.0205398774482,
+      "mean_capacity_bits": 892.3919999999999,
+      "solve_ms_mean": 1.3264751666656593,
+      "solve_ms_p99": 2.2961969999550997,
+      "online_budget_ms": 12.0,
+      "beidou_frames": 0,
+      "beidou_bits": 0.0,
+      "distill": "S1",
+      "alloc": "lyap",
+      "theta": {
+        "c": 0.156984132569,
+        "s": 0.019306977289,
+        "t": 0.002682695795
+      },
+      "phi_fixed": null,
+      "within_budget": true
+    }
+  },
+  "7.6_factorial": {
+    "cell_a": 0.9182977370784653,
+    "cell_d1": 0.8489441046287176,
+    "cell_d2": 0.0,
+    "cell_c": 0.0,
+    "semantic_main": 0.8836209208535915,
+    "alloc_main": 0.03467681622487384,
+    "interaction": 0.06935363244974768,
+    "interaction_check": 0.06935363244974768,
+    "total": 0.9182977370784653
+  },
+  "7.6_contrast": [
+    {
+      "a": "a",
+      "b": "d1",
+      "metric": "obj",
+      "mean_a": 0.9182977370784653,
+      "mean_b": 0.8489441046287176,
+      "delta": 0.06935363244974768,
+      "rel_gain": 0.08169399147907297,
+      "ci_lo": 0.057746345075410564,
+      "ci_hi": 0.081779275623218,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "n_segments": 8,
+      "significant": true,
+      "alpha": 0.05,
+      "note": ""
+    },
+    {
+      "a": "a",
+      "b": "d2",
+      "metric": "obj",
+      "mean_a": 0.9182977370784653,
+      "mean_b": 0.0,
+      "delta": 0.9182977370784653,
+      "rel_gain": null,
+      "ci_lo": 0.8979364549144329,
+      "ci_hi": 0.9371297903357256,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "n_segments": 8,
+      "significant": true,
+      "alpha": 0.05,
+      "note": ""
+    },
+    {
+      "a": "a",
+      "b": "b",
+      "metric": "obj",
+      "mean_a": 0.9182977370784653,
+      "mean_b": 0.028309183762285077,
+      "delta": 0.8899885533161802,
+      "rel_gain": 31.438156634592477,
+      "ci_lo": 0.8736415119601779,
+      "ci_hi": 0.9053879465027298,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "n_segments": 8,
+      "significant": true,
+      "alpha": 0.05,
+      "note": ""
+    },
+    {
+      "a": "a",
+      "b": "c",
+      "metric": "obj",
+      "mean_a": 0.9182977370784653,
+      "mean_b": 0.0,
+      "delta": 0.9182977370784653,
+      "rel_gain": null,
+      "ci_lo": 0.8979364549144329,
+      "ci_hi": 0.9371297903357256,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "n_segments": 8,
+      "significant": true,
+      "alpha": 0.05,
+      "note": ""
+    },
+    {
+      "a": "d1",
+      "b": "c",
+      "metric": "obj",
+      "mean_a": 0.8489441046287176,
+      "mean_b": 0.0,
+      "delta": 0.8489441046287176,
+      "rel_gain": null,
+      "ci_lo": 0.8387145465926682,
+      "ci_hi": 0.8576810936986529,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "n_segments": 8,
+      "significant": true,
+      "alpha": 0.05,
+      "note": ""
+    },
+    {
+      "a": "d2",
+      "b": "c",
+      "metric": "obj",
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "delta": 0.0,
+      "rel_gain": null,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "wilcoxon_stat": null,
+      "wilcoxon_p": null,
+      "n_segments": 8,
+      "significant": false,
+      "alpha": 0.05,
+      "note": "样本不足或差值恒为零，显著性无法判定（不得声称显著）"
+    }
+  ],
+  "7.7_lower_bounds": {
+    "a": {
+      "thr_0.95": 400.0,
+      "thr_0.90": 400.0,
+      "max_value": 1.0,
+      "reached": true,
+      "note": ""
+    },
+    "b": {
+      "thr_0.95": 12000.0,
+      "thr_0.90": 12000.0,
+      "max_value": 1.0,
+      "reached": true,
+      "note": ""
+    },
+    "c": {
+      "thr_0.95": 120000.0,
+      "thr_0.90": 80000.0,
+      "max_value": 1.0,
+      "reached": true,
+      "note": ""
+    },
+    "d1": {
+      "thr_0.95": 600.0,
+      "thr_0.90": 400.0,
+      "max_value": 1.0,
+      "reached": true,
+      "note": ""
+    },
+    "d2": {
+      "thr_0.95": 120000.0,
+      "thr_0.90": 80000.0,
+      "max_value": 1.0,
+      "reached": true,
+      "note": ""
+    }
+  },
+  "7.7_grid_bps": [
+    100.0,
+    200.0,
+    300.0,
+    400.0,
+    600.0,
+    900.0,
+    1200.0,
+    1800.0,
+    2400.0,
+    3600.0,
+    4800.0,
+    7200.0,
+    12000.0,
+    20000.0,
+    33048.0,
+    48000.0,
+    63933.0,
+    80000.0,
+    120000.0
+  ],
+  "7.8_caliber": {
+    "compliance_strict": 0.985,
+    "compliance_lenient": 0.9991666666666666,
+    "caliber_delta": 0.01416666666666666,
+    "n_violations_strict": 18,
+    "n_violations_lenient": 1,
+    "max_reg_gap_s": 3.0,
+    "n_c_violations": 0,
+    "max_c_delay_s": 1.0,
+    "n_reg_due": 1200,
+    "n_reg_sent": 1199,
+    "outage_slots": 1,
+    "n_slots": 1200
+  },
+  "7.9_m3": {
+    "alpha": 0.05,
+    "判据": "若 (a) 组不能在硬约束达标与任务价值上显著优于 (b)(c)，则技术主张不成立",
+    "vs_b": {
+      "delta_utility": 0.8899885533161802,
+      "delta_compliance": 0.9833333333333333,
+      "significant": true,
+      "p_value": 0.0078125,
+      "verdict": "优于对照"
+    },
+    "vs_c": {
+      "delta_utility": 0.9182977370784653,
+      "delta_compliance": 0.9833333333333333,
+      "significant": true,
+      "p_value": 0.0078125,
+      "verdict": "优于对照"
+    },
+    "lower_bound_bps": {
+      "a": 400.0,
+      "b": 12000.0,
+      "c": 120000.0
+    },
+    "交互效应": 0.06935363244974768,
+    "成立": true,
+    "结论": "M3 判定：技术主张成立。(a) 在任务价值与监管达标上均显著优于 (b)(c)；且比特级方案的可行性速率下界远高于极窄带工作区上界 2400 bps。"
+  }
+}
